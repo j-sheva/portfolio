@@ -1,0 +1,43 @@
+{
+  "title": "Privacy",
+  "updated": "Last updated: November 2026",
+  "sections": [
+    {
+      "title": "What I use",
+      "paragraphs": [
+        "This site uses Microsoft Clarity to understand how visitors use it: which pages they open, where they click and how far they scroll. It helps me see whether the portfolio is clear and easy to read.",
+        "I don't use ads, and nothing is shared with advertising networks."
+      ]
+    },
+    {
+      "title": "Before you choose",
+      "paragraphs": [
+        "Until you accept, Clarity runs without cookies. It doesn't store anything on your device, and it can't tell one visit from the next."
+      ]
+    },
+    {
+      "title": "If you accept",
+      "paragraphs": [
+        "Clarity sets its own cookies so it can connect the pages of one visit and record anonymised session replays. Text you type is masked. Microsoft processes this data as described in its privacy statement: https://privacy.microsoft.com/privacystatement"
+      ]
+    },
+    {
+      "title": "If you reject",
+      "paragraphs": [
+        "Clarity removes its cookies and goes back to running without them."
+      ]
+    },
+    {
+      "title": "Changing your mind",
+      "paragraphs": [
+        "Use \"Cookie settings\" at the bottom of any page. Your choice is stored in this browser for about six months, then I ask again."
+      ]
+    },
+    {
+      "title": "Contact",
+      "paragraphs": [
+        "Questions about your data: work.uliia@gmail.com"
+      ]
+    }
+  ]
+}
