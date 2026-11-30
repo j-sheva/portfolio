@@ -55,6 +55,6 @@ Stop after each phase, run it locally and tell me what to check in the browser.
 
 ## Що ще лишилось на потім
 
-- **Скриншоти Care for Kids:** після дозволу компанії. Місця під них описані в `design/image-slots/`.
+- **Ще скриншоти Care for Kids (за бажанням):** вільні місця описані в `design/image-slots/` і в коментарях `TODO(screenshots)` у файлах кейсів.
 - **CV:** місяць завершення роботи в Cobalt.
 - **Твоє вичитування текстів:** після нього правки вносяться прямо в `content/`.

@@ -5,7 +5,7 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  scroll-margin-top: 16px;
+  scroll-margin-top: 88px;
 }
 
 .head {
@@ -38,33 +38,46 @@
 
 .row {
   display: grid;
-  grid-template-columns: 64px 130px minmax(0, 1fr);
-  gap: 8px 20px;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 8px 24px;
   align-items: baseline;
   padding: 20px 0;
   border-bottom: 1px solid var(--border);
 }
 
-.tag {
-  justify-self: start;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: var(--raised);
-  color: var(--text);
-}
-
-.tagLatest {
-  background: var(--accent);
-  color: var(--on-accent);
+.whenCell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
 .when {
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--muted);
+}
+
+.latest {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  transition: background-color 0.3s ease;
+}
+
+.latestDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--on-accent);
 }
 
 .entry {
@@ -84,13 +97,9 @@
   color: var(--muted);
 }
 
-/* Narrow screens: tag and years on one line, text below. */
+/* Narrow screens: years above the role. */
 @media (max-width: 600px) {
   .row {
-    grid-template-columns: 64px minmax(0, 1fr);
-  }
-
-  .entry {
-    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

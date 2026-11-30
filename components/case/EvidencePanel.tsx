@@ -12,7 +12,7 @@ const TYPE_CLASS: Record<EvidenceType, string> = {
 
 const SIZE_CLASS = { xl: styles.valueXl, lg: styles.valueLg, md: styles.valueMd, sm: styles.valueSm };
 
-export default function EvidencePanel({ evidence }: { evidence: CaseData["evidence"] }) {
+export default function EvidencePanel({ evidence }: { evidence: NonNullable<CaseData["evidence"]> }) {
   const ui = getCaseUi();
   const types = [...new Set(evidence.tiles.map((tile) => tile.type))];
 

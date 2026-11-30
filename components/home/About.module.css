@@ -6,7 +6,7 @@
   flex-wrap: wrap;
   gap: 56px 80px;
   align-items: center;
-  scroll-margin-top: 16px;
+  scroll-margin-top: 88px;
 }
 
 .figure {
@@ -14,7 +14,6 @@
   max-width: 100%;
   margin: 0;
   position: relative;
-  transform: rotate(-3deg);
 }
 
 .tape {
@@ -25,19 +24,21 @@
   height: 28px;
   margin-left: -55px;
   z-index: 2;
-  background: rgba(255, 226, 122, 0.8);
+  background: #ffe27a;
   transform: rotate(2deg);
 }
 
 /* Notebook paper: red margin line and blue rules. */
+/* Same proportions as Figma: 340 × 372 paper, drawing 242 × 318 to the right of the margin. */
 .paper {
-  padding: 18px 16px 14px 44px;
+  padding: 26px 32px 28px 66px;
   border-radius: 6px;
   background-color: #fbfaf4;
   background-image:
     linear-gradient(90deg, transparent 30px, #e8a3a3 30px, #e8a3a3 32px, transparent 32px),
     repeating-linear-gradient(#fbfaf4 0 27px, #cbd8ee 27px 28px);
   box-shadow: 0 22px 40px -22px rgba(20, 18, 15, 0.6);
+  transform: rotate(-3deg);
 }
 
 .portrait {
@@ -79,6 +80,29 @@
   color: var(--muted);
 }
 
+.toolbox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.toolboxLabel,
+.rowLabel {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.toolRow {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 8px 16px;
+  align-items: baseline;
+}
+
 .tools {
   display: flex;
   flex-wrap: wrap;
@@ -88,7 +112,18 @@
 .tool {
   font-size: 13px;
   font-weight: 500;
+  line-height: 16px;
   padding: 6px 10px;
   border-radius: var(--radius-small);
   background: var(--raised);
+}
+
+.toolMain {
+  font-weight: 600;
+}
+
+@media (max-width: 560px) {
+  .toolRow {
+    grid-template-columns: 1fr;
+  }
 }

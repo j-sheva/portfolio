@@ -650,3 +650,13 @@
   background: #ff8a65;
   color: #111214;
 }
+
+/* Real screenshot in place of the drawn AI chat. */
+.aiShot {
+  flex: 1 1 320px;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid #ddd7ca;
+}

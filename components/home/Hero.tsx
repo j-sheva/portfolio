@@ -64,9 +64,14 @@ export default function Hero() {
         </div>
       </div>
 
+      {/* The board keeps Figma's 440×600 "Inspector area", so stickers land exactly where they were placed. */}
       <div className={styles.board}>
-        <Inspector />
-        <Stickers />
+        <div className={styles.area}>
+          <div className={styles.inspectorSlot}>
+            <Inspector />
+          </div>
+          <Stickers />
+        </div>
       </div>
 
       <div aria-hidden="true" className={styles.yCursor}>

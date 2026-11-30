@@ -32,3 +32,8 @@
   color: var(--on-accent);
   transition: background-color 0.3s ease;
 }
+
+.ink {
+  color: var(--accent-ink);
+  transition: color 0.3s ease;
+}

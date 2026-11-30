@@ -1,22 +1,22 @@
 ---
 # Edit any text between the quotes. Keep the quotes, dashes and indentation as they are.
-# Guardrail: Care for Kids appears as "Childcare marketplace". Contract role, year 2026.
-# Never add months or anything that implies how long the contract lasted.
+# Care for Kids is named openly (no NDA). It is a platform where parents find and compare
+# childcare, not a marketplace. Contract role, year 2026.
 #
 # Screenshot slots: to show a real image instead of a drawn diagram (or in an empty slot),
 # add `image: "/images/<file>.webp"` plus `alt`, `width` and `height` to that figure.
 # Slots without an image are not shown on the site.
 seo:
-  title: "Getting a marketplace ready for AI search — Yuliia Shevchenko"
-  description: "I audited a childcare marketplace website for AI-search readiness, redesigned key landing pages, and checked the data before the team planned any tests."
-nextLabel: "Getting a marketplace ready for AI search"
-breadcrumb: "Childcare marketplace · Website"
+  title: "Getting Care for Kids ready for AI search — Yuliia Shevchenko"
+  description: "I audited the Care for Kids website for AI-search readiness, redesigned key landing pages, and checked the data before the team planned any tests."
+nextLabel: "Getting Care for Kids ready for AI search"
+breadcrumb: "Care for Kids · Website"
 pill: "Marketing website · SEO, GEO & analytics"
-title: "Getting a marketplace ready for AI search"
+title: "Getting Care for Kids ready for AI search"
 summary: "AI search was taking a share of classic search traffic. I audited the website for AI-search readiness, redesigned key landing pages, and checked the data before the team planned any tests."
 meta:
   - label: "Role"
-    value: "Product Designer (contract)"
+    value: "Product Designer"
   - label: "Scope"
     value: "GEO/SEO audit, landing pages, analytics & tooling"
   - label: "Tools"
@@ -29,6 +29,11 @@ hero:
   kind: "ai-answer"
   text:
     assistant: "AI assistant"
+    image:
+      src: "/images/cfk-ai-search.webp"
+      alt: "Care for Kids search for Child Care Centres in Bondi: a plain-language request is turned into filters"
+      width: 1485
+      height: 720
     question: "What does childcare cost near me?"
     source: "source: your page"
     rows:
@@ -41,16 +46,14 @@ hero:
       - label: "Structured data"
         tag: "Organization · FAQPage"
   figure:
-    # TODO(screenshots): a redesigned landing page (16:9, full page or above the fold) replaces the drawing.
     caption: "The idea in one picture: structure a page so AI assistants can understand it and cite it."
-    imageCaption: "One of the redesigned landing pages."
 evidence:
   minTile: 200
   tiles:
     - type: "Counted"
       size: "lg"
       value: "5 of 67"
-      label: "brand pages audited as a representative sample"
+      label: "provider brand pages audited as a representative sample"
     - type: "Counted"
       size: "lg"
       value: "36 tasks"
@@ -75,7 +78,7 @@ sections:
   - type: "audit"
     eyebrow: "part 1 · geo audit"
     title: "Pages search engines could index, but AI could not quote"
-    intro: "I audited 5 representative brand pages out of 67. They had the data but no summary, no answers to common questions and no structured data, so AI assistants had little to understand or cite."
+    intro: "I audited 5 representative provider brand pages out of 67. They had the data but no summary, no answers to common questions and no structured data, so AI assistants had little to understand or cite."
     columns: ["Element", "Found", "Recommendation"]
     rows:
       - element: "Summary text"
@@ -92,41 +95,24 @@ sections:
         figures:
           # TODO(screenshots): an audited brand page, annotated (16:10, brand name hidden).
           - caption: "Where the summary, FAQ and structured data were missing."
-  - type: "landing"
+  - type: "decisions"
     eyebrow: "part 2 · landing pages"
     title: "Pages that lead to a next step"
-    feature:
-      title: "Childcare costs: a calculator that leads somewhere"
-      text: "The calculator gave parents a number and stopped there. I reviewed the product requirements against the live page, wrote an FAQ for both search and AI assistants, and designed three options where the result leads to finding care."
-    diagram:
-      amount: "$ — / day"
-      next: "Next step"
-      cta: "Find care near you"
-      faqs: ["How is the cost calculated?", "What reduces what I pay?", "Which type of care fits me?"]
-    figure:
-      # TODO(screenshots): childcare costs, chosen option (4:3) replaces the wireframe.
-      caption: "The direction, re-drawn as a wireframe. Final designs are under NDA."
-      imageCaption: "The results page that leads to finding care."
-    slots:
-      - minWidth: 220
-        figures:
-          # TODO(screenshots): costs options 1–3 (3:4 each).
-          - caption: "Option 1."
-          - caption: "Option 2."
-          - caption: "Option 3."
-    card:
-      title: "Vacation care and family day care pages"
-      text: "Before redesigning, I looked at GA4 by device, source and behaviour, and compared how people searched for each type of care. The new pages were built around what the data showed."
-    quote:
-      text: "“I like it!”"
-      by: "Marketing team, on the new pages"
-    cardSlots:
-      - minWidth: 360
-        figures:
-          # TODO(screenshots): vacation care page (16:10).
-          - caption: "The new vacation care page."
-          # TODO(screenshots): family day care page (16:10).
-          - caption: "The new family day care page."
+    rows:
+      - title: "Childcare costs: a calculator that leads somewhere"
+        text: "The calculator gave parents a number and stopped there. I reviewed the product requirements against the live page, wrote an FAQ for both search and AI assistants, and designed three options where the result leads to finding care. The team chose the one below. Its success metric is in the table above: how many parents go from a calculated cost to a search."
+        image: "/images/cfk-costs.webp"
+        alt: "Care for Kids childcare costs page: the national average and the spread of fees, then two next steps"
+        width: 1520
+        height: 820
+        caption: "The chosen option: the national average and the spread of fees first, then two next steps, estimate your own costs or browse centres nearby."
+      - title: "Vacation care and family day care pages"
+        text: "Before redesigning, I looked at GA4 by device, source and behaviour, and compared how people searched for each type of care. The new pages put search by postcode or region first, link to other types of care and answer the facts parents look for: how many services there are, what they cost and how they are rated."
+        image: "/images/cfk-family-day-care.webp"
+        alt: "Care for Kids family day care page: search by postcode or region, other types of care and key facts"
+        width: 1520
+        height: 734
+        caption: "Family day care page: search first, other types of care one tap away, and the key facts parents look for."
   - type: "flow"
     eyebrow: "part 3 · data before tests"
     title: "Check who the traffic is before testing anything"
@@ -155,7 +141,7 @@ sections:
         text: "I compared both and presented the trade-offs live. Leadership chose to pilot Microsoft Clarity."
       - label: "experimentation"
         title: "Optimizely and alternatives"
-        text: "A comparison of VWO, PostHog, GrowthBook and others, so the team could pick an A/B setup that fits its traffic."
+        text: "I compared VWO, PostHog, GrowthBook and others against the current Optimizely setup. The team chose to stay with Optimizely, now knowing the trade-offs."
       - label: "seo agency"
         title: "36 tasks, one tracker"
         text: "Brought the agency's tasks together with a source for each, set a page-speed baseline and checked crawl rules in Search Console."

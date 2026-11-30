@@ -10,6 +10,10 @@
   --muted: #5b564d;
   --dot: #d3cbba;
   --accent-ink: var(--ink);
+  --text-secondary: #3f3b35;
+  --inverse-muted: #cfc8ba;
+  /* Stat stickies: a light tint of the accent. */
+  --sticky-bg: var(--tint);
 }
 
 [data-mode="dark"] {
@@ -22,6 +26,9 @@
   --dot: #2c2e34;
   /* In dark mode the ink colour is the fill colour. */
   --accent-ink: var(--accent);
+  --text-secondary: #cfd1d6;
+  --inverse-muted: #5b564d;
+  --sticky-bg: var(--tint-dark);
 }
 
 :root,
@@ -29,24 +36,32 @@
   --accent: #ff8a65;
   --ink: #c2410c;
   --accent-rgb: 255, 138, 101;
+  --tint: #ffe3d8;
+  --tint-dark: #432f2c;
 }
 
 [data-accent="lime"] {
   --accent: #b8f25b;
   --ink: #4d7c0f;
   --accent-rgb: 184, 242, 91;
+  --tint: #edfcd6;
+  --tint-dark: #36422a;
 }
 
 [data-accent="sky"] {
   --accent: #7cc4ff;
   --ink: #0369a1;
   --accent-rgb: 124, 196, 255;
+  --tint: #def0ff;
+  --tint-dark: #2c3947;
 }
 
 [data-accent="lilac"] {
   --accent: #c3a6ff;
   --ink: #6d28d9;
   --accent-rgb: 195, 166, 255;
+  --tint: #f0e9ff;
+  --tint-dark: #383447;
 }
 
 :root {

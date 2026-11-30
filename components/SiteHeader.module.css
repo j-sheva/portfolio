@@ -1,8 +1,19 @@
+/* Sticky bar: stays on top while scrolling, with the page showing through. */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: background-color 0.3s ease;
+}
+
 .header {
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 22px var(--gutter);
+  padding: 16px var(--gutter);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -48,18 +59,7 @@
 }
 
 .cv {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 11px 16px;
-  border-radius: var(--radius-button);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
+  gap: 6px;
 }
 
 .email {
