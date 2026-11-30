@@ -10,7 +10,8 @@
     "cv": "/cv/Yuliia_Shevchenko_Product_Designer_CV.pdf",
     "location": "Barcelona · CET",
     "status": "Open to full-time roles",
-    "clarityId": "zlmhzfic0c"
+    "clarityId": "zlmhzfic0c",
+    "gaId": "G-XVKJYBX6BH"
   },
   "nav": [
     {
@@ -495,7 +496,7 @@
   },
   "cookieBanner": {
     "title": "Cookies, briefly",
-    "text": "I use Microsoft Clarity to see how people move through this site. Until you say yes, it runs without cookies and keeps nothing on your device.",
+    "text": "I use Microsoft Clarity and Google Analytics to see how people move through this site. Until you say yes, they run without cookies and keep nothing on your device.",
     "accept": "Accept",
     "reject": "Reject",
     "privacyLink": "Privacy"

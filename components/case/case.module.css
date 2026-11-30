@@ -502,10 +502,13 @@
 .notes {
   display: grid;
   gap: 28px 24px;
-  padding: 12px 4px;
+  padding: 24px 4px 12px;
 }
 
+/* Tinted with the accent picked on the home page (see --sticky-bg). */
 .note {
+  position: relative;
+  background: var(--sticky-bg);
   color: #1c1a17;
   border-radius: 4px;
   box-shadow: 0 16px 22px -14px rgba(20, 18, 15, 0.45);
@@ -513,10 +516,19 @@
   flex-direction: column;
 }
 
+.noteTape {
+  position: absolute;
+  left: 50%;
+  width: 110px;
+  height: 28px;
+  margin-left: -55px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
 .noteSigned {
-  min-height: 190px;
-  padding: 24px 22px 18px;
-  gap: 12px;
+  min-height: 116px;
+  padding: 20px 22px;
+  gap: 10px;
 }
 
 .noteSigned .noteTitle {
@@ -525,8 +537,8 @@
 }
 
 .notePlain {
-  min-height: 170px;
-  padding: 22px 20px 16px;
+  min-height: 111px;
+  padding: 24px 22px 18px;
 }
 
 .notePlain .noteTitle {
@@ -534,8 +546,8 @@
 }
 
 .noteStep {
-  min-height: 180px;
-  padding: 22px 20px 16px;
+  min-height: 168px;
+  padding: 24px 22px 18px;
   gap: 10px;
 }
 

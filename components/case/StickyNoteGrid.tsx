@@ -1,7 +1,10 @@
 import type { Note } from "@/lib/cases";
 import styles from "./case.module.css";
 
+// Tilt, tape angle (relative to the note) and tape offset, the same as the stickies on the home page.
 const ROTATION = [-2, 1.5, -1, 2];
+const TAPE = [4.6, -4.3, 5.6, 0];
+const TAPE_TOP = [-18, -4, -16, -8];
 
 type Props = { notes: Note[]; minWidth?: number; signed?: boolean; signature?: string };
 
@@ -14,8 +17,13 @@ export default function StickyNoteGrid({ notes, minWidth = 240, signed, signatur
         <div
           key={note.title}
           className={`${styles.note} ${variant}`}
-          style={{ background: note.color, transform: `rotate(${ROTATION[i % ROTATION.length]}deg)` }}
+          style={{ transform: `rotate(${ROTATION[i % ROTATION.length]}deg)` }}
         >
+          <span
+            aria-hidden="true"
+            className={styles.noteTape}
+            style={{ top: TAPE_TOP[i % TAPE_TOP.length], transform: `rotate(${TAPE[i % TAPE.length]}deg)` }}
+          />
           {note.eyebrow ? <span className={styles.noteEyebrow}>{note.eyebrow}</span> : null}
           <span className={styles.noteTitle}>{note.title}</span>
           {note.text ? <span className={styles.noteText}>{note.text}</span> : null}

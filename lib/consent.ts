@@ -1,6 +1,7 @@
 // Note: never give an element the id "clarity": the browser exposes it as window.clarity.
 // Visitor consent for analytics, stored in this browser for ~6 months.
-// Until the visitor accepts, Microsoft Clarity runs without cookies and no custom events are sent.
+// Until the visitor accepts, Microsoft Clarity and Google Analytics run without cookies
+// (Clarity consentv2 and Google Consent Mode v2, both "denied") and no custom events are sent.
 
 export type ConsentChoice = "accepted" | "rejected";
 
@@ -14,6 +15,8 @@ type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[] };
 declare global {
   interface Window {
     clarity?: ClarityFn;
+    gtag?: (...args: unknown[]) => void;
+    dataLayer?: unknown[];
   }
 }
 
@@ -36,6 +39,7 @@ export function setConsent(choice: ConsentChoice): void {
     // Storage blocked: the choice still applies for this visit.
   }
   applyClarityConsent(choice);
+  applyGoogleConsent(choice);
   window.dispatchEvent(new CustomEvent(CONSENT_CHANGE, { detail: choice }));
 }
 
@@ -46,6 +50,38 @@ export function applyClarityConsent(choice: ConsentChoice | null): void {
     ad_Storage: "denied",
     analytics_Storage: choice === "accepted" ? "granted" : "denied",
   });
+}
+
+/** Google Consent Mode v2: only analytics can be granted; ads stay denied. */
+export function applyGoogleConsent(choice: ConsentChoice | null): void {
+  if (typeof window.gtag !== "function") return;
+  window.gtag("consent", "update", { analytics_storage: choice === "accepted" ? "granted" : "denied" });
+  if (choice !== "accepted") clearGoogleCookies();
+}
+
+/** Removes the _ga cookies GA set while consent was granted. */
+function clearGoogleCookies(): void {
+  const host = window.location.hostname;
+  const domains = ["", host, "." + host, "." + host.split(".").slice(-2).join(".")];
+  for (const cookie of document.cookie.split(";")) {
+    const name = cookie.split("=")[0].trim();
+    if (!name.startsWith("_ga")) continue;
+    for (const domain of domains) {
+      document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ""}`;
+    }
+  }
+}
+
+/** Runs before gtag.js loads: consent defaults first, then the GA4 config. */
+export function googleBootScript(measurementId: string): string {
+  return `(function(){
+window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments);};
+var g="denied";try{var s=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)})||"null");if(s&&s.choice==="accepted"&&Date.now()-s.at<${MAX_AGE_MS})g="granted";}catch(e){}
+gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:g});
+gtag("js",new Date());gtag("config",${JSON.stringify(measurementId)});
+var t=document.createElement("script");t.async=true;t.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(${JSON.stringify(measurementId)});
+document.head.appendChild(t);
+})();`;
 }
 
 /**
