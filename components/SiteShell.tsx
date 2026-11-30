@@ -1,7 +1,7 @@
 import { getHome } from "@/lib/content";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
-import { THEME_BOOT_SCRIPT } from "@/lib/theme";
+import { ACCENT_BOOT_SCRIPT, THEME_BOOT_SCRIPT } from "@/lib/theme";
 import { HomeScope } from "./home/HomeState";
 
 type Props = {
@@ -25,9 +25,10 @@ export default function SiteShell({ children, interactive = false }: Props) {
   );
 
   if (!interactive) {
-    // Case pages and others use the light palette only.
+    // Case pages and others use the light palette, with the accent picked on the home page.
     return (
-      <div className="theme-scope" data-mode="light" data-accent="coral">
+      <div className="theme-scope" data-mode="light" data-accent="coral" suppressHydrationWarning>
+        <script dangerouslySetInnerHTML={{ __html: ACCENT_BOOT_SCRIPT }} />
         {content}
       </div>
     );

@@ -31,7 +31,8 @@ export type FigureData = {
 /** Optional screenshot slots: a group is hidden until at least one image path is filled in. */
 export type SlotGroup = { minWidth?: number; figures: FigureData[] };
 
-export type Note = { title: string; eyebrow?: string; text?: string; color: string };
+/** Sticky notes take their colour from the accent the visitor picked on the home page. */
+export type Note = { title: string; eyebrow?: string; text?: string };
 export type Card = { label?: string; title: string; text: string; metric?: string; metricLabel?: string };
 
 export type Section =
