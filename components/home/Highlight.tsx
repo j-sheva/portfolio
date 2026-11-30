@@ -15,3 +15,8 @@ export function FrameHighlight({ children }: { children: React.ReactNode }) {
 export function MarkerHighlight({ children }: { children: React.ReactNode }) {
   return <span className={styles.marker}>{children}</span>;
 }
+
+/** Word set in the accent ink colour (About and Contact headings). */
+export function InkHighlight({ children }: { children: React.ReactNode }) {
+  return <span className={styles.ink}>{children}</span>;
+}

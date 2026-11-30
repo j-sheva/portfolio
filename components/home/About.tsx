@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { getHome } from "@/lib/content";
-import { MarkerHighlight } from "./Highlight";
+import { InkHighlight } from "./Highlight";
 import styles from "./About.module.css";
 
 export default function About() {
@@ -13,9 +13,9 @@ export default function About() {
           <Image
             src={about.portrait}
             alt={about.portraitAlt}
-            width={300}
-            height={360}
-            unoptimized
+            width={560}
+            height={736}
+            sizes="242px"
             className={styles.portrait}
           />
         </div>
@@ -23,7 +23,7 @@ export default function About() {
       </figure>
       <div className={styles.text}>
         <h2 id="about-title" className={styles.title}>
-          {about.titleBefore} <MarkerHighlight>{about.highlight}</MarkerHighlight>
+          {about.titleBefore} <InkHighlight>{about.highlight}</InkHighlight>
           {about.titleAfter}
         </h2>
         {about.paragraphs.map((paragraph) => (
@@ -31,11 +31,19 @@ export default function About() {
             {paragraph}
           </p>
         ))}
-        <div className={styles.tools}>
-          {about.tools.map((tool) => (
-            <span key={tool} className={styles.tool}>
-              {tool}
-            </span>
+        <div className={styles.toolbox}>
+          <p className={styles.toolboxLabel}>{about.toolboxLabel}</p>
+          {about.toolbox.map((row) => (
+            <div key={row.label} className={styles.toolRow}>
+              <span className={styles.rowLabel}>{row.label}</span>
+              <span className={styles.tools}>
+                {row.items.map((tool) => (
+                  <span key={tool.name} className={tool.main ? `${styles.tool} ${styles.toolMain}` : styles.tool}>
+                    {tool.name}
+                  </span>
+                ))}
+              </span>
+            </div>
           ))}
         </div>
       </div>

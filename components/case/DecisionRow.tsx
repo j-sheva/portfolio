@@ -6,7 +6,7 @@ import styles from "./case.module.css";
 export default function DecisionRow({ row, reverse }: { row: Card & FigureData; reverse: boolean }) {
   const text = (
     <div className={styles.decisionText}>
-      <span className={styles.eyebrow}>{row.label}</span>
+      {row.label ? <span className={styles.eyebrow}>{row.label}</span> : null}
       <h3 className={styles.decisionTitle}>{row.title}</h3>
       <p className={styles.decisionBody}>{row.text}</p>
     </div>

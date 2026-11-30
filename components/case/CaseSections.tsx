@@ -93,18 +93,23 @@ function CaseSection({ section, id }: { section: Section; id: string }) {
               </article>
             ))}
           </div>
+          {section.footnote ? <p className={styles.evidenceFootnote}>{section.footnote}</p> : null}
           <div className={styles.systemStrip}>
             <div className={styles.systemStripText}>
               <span className={styles.cardEyebrow}>{section.system.eyebrow}</span>
               <h3 className={styles.cardTitle}>{section.system.title}</h3>
               <p className={styles.cardText}>{section.system.text}</p>
             </div>
-            <div aria-hidden="true" className={styles.systemChips}>
-              {section.system.chips.map((chip, i) => (
-                <span key={chip} className={`${styles.systemChip} ${styles[`systemChip${i}`]}`}>
-                  {chip}
-                </span>
-              ))}
+            <div aria-hidden="true" className={styles.themeSamples}>
+              <span className={styles.themeSamplesLabel}>{section.system.samplesLabel}</span>
+              <div className={styles.themeRow}>
+                {section.system.samples.map((sample, i) => (
+                  <span key={sample.theme} className={styles.theme}>
+                    <span className={`${styles.themeButton} ${styles[`themeButton${i}`]}`}>{sample.button}</span>
+                    <span className={styles.themeName}>{sample.theme}</span>
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </section>

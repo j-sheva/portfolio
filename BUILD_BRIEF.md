@@ -84,10 +84,10 @@ Sections in order: header → hero (copy + Inspector) → results strip → Sele
 
 Slugs and the "Next case" loop (in this order, last one goes back to the first):
 
-1. `roadmap-to-design-system` ← `design/cases/roadmap-to-design-system.dc.html` (Care for Kids platform; shown as "Childcare marketplace")
+1. `roadmap-to-design-system` ← `design/cases/roadmap-to-design-system.dc.html` (Care for Kids provider portal: roadmap and platform update)
 2. `evadav` ← `evadav.dc.html`
 3. `collectors-hub` ← `collectors-hub.dc.html`
-4. `ai-search-website` ← `ai-search-website.dc.html` (Care for Kids website)
+4. `ai-search-website` ← `ai-search-website.dc.html` (Care for Kids website, ready for AI search)
 5. `qualoo` ← `qualoo.dc.html`
 6. `aetlas` ← `aetlas.dc.html`
 
@@ -102,8 +102,8 @@ Drawn diagrams in the Care for Kids cases (roadmap board, impact × effort matri
 ## 6. Content guardrails (do not change these facts)
 
 - **Collector's Hub** is described in the **past tense**. Never claim it is live, autonomous, or has run "2+ years".
-- **Care for Kids** appears as "Childcare marketplace" in case pages; contract role, year **2026**, never months or duration. Do not add any text that implies how long she worked there.
-- **Aetlas**: "Designed, not launched"; the front-end tile is a *prototype*.
+- **Care for Kids** is named openly (there is no NDA). It is a platform where parents find and compare childcare: never call it a marketplace. Contract role, year **2026**, never months or duration. Do not add any text that implies how long she worked there.
+- **Aetlas** (2023): she built the front-end for launch and the back-end developer used it in the production build. Never say Aetlas was not launched.
 - **Evadav**: results are "reported by the product team"; the phone mockups are labelled as illustrations because real screens are under NDA.
 - No invented numbers anywhere. Only the metrics already in the designs.
 
@@ -133,7 +133,11 @@ Visitors are mostly in the EU, so nothing that sets cookies runs before consent.
 2. Home page without interactions (static, matches the design at 1440px and on mobile).
 3. Home interactions: Inspector, grid overlay, drag + stickers, cursors, card hover.
 4. Case pages from MDX, all six, with the Next case loop.
-5. Consent banner, GA4, Clarity, Vercel Analytics, events, privacy page.
+5. Consent banner, GA4, Clarity, Vercel Analytics, events, privacy page. (Done Nov 2026 for Clarity: `lib/consent.ts`, `components/CookieBanner.tsx`, `components/Analytics.tsx`, `/privacy`. Clarity loads cookieless with consentv2 denied, and switches to analytics_Storage granted only after Accept. GA4 and Vercel Analytics not added yet.)
 6. SEO, accessibility and performance pass; push to GitHub; Vercel deploy instructions.
 
 Open items Yuliia will fill later (leave TODO comments, not visible text): Care for Kids screenshots, the exact month Cobalt ended (CV only), any wording she changes after review.
+
+## 10. Source of truth after launch
+
+From November 2026 the Figma file (`already-alright`, page "Yuliia": Home — H and the six case frames) is the source of truth for copy, layout and sticker positions. When it changes, update `content/` and the components to match it; `design/*.dc.html` are the original canvas exports and may be out of date.

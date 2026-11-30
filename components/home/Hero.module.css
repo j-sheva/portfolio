@@ -101,15 +101,37 @@
   flex: 1 1 440px;
   min-width: 0;
   position: relative;
-  min-height: 640px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
 }
 
+.area {
+  position: relative;
+  width: 440px;
+  max-width: 100%;
+  min-height: 600px;
+}
+
+.inspectorSlot {
+  position: relative;
+  z-index: 3;
+  padding: 7px 0 0 60px;
+}
+
 @media (max-width: 760px) {
   .board {
+    justify-content: center;
+  }
+
+  .area {
+    width: 100%;
     min-height: 0;
+  }
+
+  .inspectorSlot {
+    padding: 0;
+    display: flex;
     justify-content: center;
   }
 }
@@ -117,8 +139,8 @@
 /* Animated "Yuliia" cursor gliding between points in the hero. */
 .yCursor {
   position: absolute;
-  left: 6%;
-  top: 84%;
+  left: 39%;
+  top: 87%;
   z-index: 70;
   display: flex;
   flex-direction: column;
@@ -128,12 +150,13 @@
   animation: yglide 12s ease-in-out infinite;
 }
 
+/* Stays in the empty space next to the buttons and the vector sticker, never over the copy. */
 @keyframes yglide {
-  0% { left: 6%; top: 84%; }
-  30% { left: 64%; top: 26%; }
-  52% { left: 64%; top: 26%; }
-  78% { left: 40%; top: 92%; }
-  100% { left: 6%; top: 84%; }
+  0% { left: 39%; top: 87%; }
+  30% { left: 57%; top: 76%; }
+  52% { left: 57%; top: 76%; }
+  78% { left: 47%; top: 93%; }
+  100% { left: 39%; top: 87%; }
 }
 
 .yLabel,

@@ -39,7 +39,14 @@ export type Section =
   | { type: "decisions"; eyebrow: string; title: string; rows: (Card & FigureData)[] }
   | { type: "figure"; eyebrow: string; title: string; intro?: string; figure: FigureData }
   | { type: "decisionCards"; eyebrow: string; title: string; figure: FigureData; cards: Card[] }
-  | { type: "appCards"; eyebrow: string; title: string; cards: Card[]; system: { eyebrow: string; title: string; text: string; chips: string[] } }
+  | {
+      type: "appCards";
+      eyebrow: string;
+      title: string;
+      footnote?: string;
+      cards: Card[];
+      system: { eyebrow: string; title: string; text: string; samplesLabel: string; samples: { button: string; theme: string }[] };
+    }
   | { type: "system"; eyebrow: string; title: string; intro: string; diagram: TokenLayers; figure: FigureData; slots?: SlotGroup[]; callout: { badge: string; title: string; text: string } }
   | { type: "dashboard"; eyebrow: string; title: string; text: string; list: string[]; diagram: { beta: string }; figure: FigureData; slots?: SlotGroup[] }
   | { type: "audit"; eyebrow: string; title: string; intro: string; columns: string[]; rows: { element: string; found: string; recommendation: string }[]; slots?: SlotGroup[] }
@@ -67,6 +74,8 @@ export type RoadmapBoardText = {
 };
 
 export type AiAnswerText = {
+  /** A real screenshot shown in place of the drawn chat. */
+  image?: { src: string; alt: string; width: number; height: number };
   assistant: string;
   question: string;
   source: string;
@@ -96,7 +105,8 @@ export type CaseData = {
   metaWidth?: number;
   meta: { label: string; value: string; href?: string }[];
   hero: CaseHero;
-  evidence: {
+  /** Optional: a case can skip the "Outcome & evidence" panel. */
+  evidence?: {
     intro?: string;
     footnote?: string;
     minTile?: number;

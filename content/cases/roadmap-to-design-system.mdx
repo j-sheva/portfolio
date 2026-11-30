@@ -1,24 +1,24 @@
 ---
 # Edit any text between the quotes. Keep the quotes, dashes and indentation as they are.
-# Guardrail: Care for Kids appears as "Childcare marketplace". Contract role, year 2026.
-# Never add months or anything that implies how long the contract lasted.
+# Care for Kids is named openly (no NDA). It is a platform where parents find and compare
+# childcare, not a marketplace. Contract role, year 2026.
 #
 # Screenshot slots: to show a real image instead of a drawn diagram (or in an empty slot),
 # add `image: "/images/<file>.webp"` plus `alt`, `width` and `height` to that figure.
 # Slots without an image are not shown on the site.
 seo:
-  title: "From scattered requests to a roadmap and a design system — Yuliia Shevchenko"
-  description: "On a childcare marketplace, I turned requests from three teams into one prioritised roadmap, then built a design system for the provider portal and reworked its dashboard."
-nextLabel: "From scattered requests to a roadmap and a design system"
-breadcrumb: "Childcare marketplace · Platform"
-pill: "B2B provider portal · Product strategy"
-title: "From scattered requests to a roadmap and a design system"
-summary: "On an Australian childcare marketplace, I turned requests from three teams into one prioritised roadmap within my first three weeks, then built a design system for the provider portal and reworked its dashboard with the Sales team."
+  title: "Care for Kids: from scattered requests to one roadmap and a clearer provider portal — Yuliia Shevchenko"
+  description: "At Care for Kids I turned requests from three teams into one prioritised roadmap, then redesigned the provider portal's dashboard and reporting and set up a design system."
+nextLabel: "From scattered requests to one roadmap and a clearer provider portal"
+breadcrumb: "Care for Kids · Provider portal"
+pill: "B2B provider portal · Roadmap & redesign"
+title: "From scattered requests to one roadmap and a clearer provider portal"
+summary: "At Care for Kids, an Australian platform where parents find and compare childcare, I turned requests from three teams into one prioritised roadmap within my first three weeks. Then I worked through it: a redesign of the provider portal's dashboard and reporting with the Sales team, and a design system so updates ship faster."
 meta:
   - label: "Role"
     value: "Product Designer (contract), with product ownership"
   - label: "Scope"
-    value: "Roadmap, design system, dashboard & reporting"
+    value: "Roadmap, platform redesign, dashboard & reporting, design system"
   - label: "Worked with"
     value: "Product lead, Sales, Marketing, SEO agency, developers"
   - label: "Tools"
@@ -35,9 +35,9 @@ hero:
     weeks: ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8"]
     priorities: ["Priority 1", "Priority 2", "Priority 3", "Priority 4"]
   figure:
-    caption: "A simplified re-drawing of the process. The real roadmap and its items are confidential."
+    caption: "A simplified re-drawing of the process and the 8-week plan."
 evidence:
-  intro: "These changes were still in development, so there are no usage numbers yet. Here is what I delivered and how I would measure it."
+  intro: "Here is what I delivered, and how I would measure the updated portal."
   minTile: 200
   tiles:
     - type: "Counted"
@@ -51,12 +51,12 @@ evidence:
       label: "from three teams, triaged into one tracker"
     - type: "Counted"
       size: "lg"
-      value: "~24 screens"
-      label: "moved onto one design system, with 59 icons"
+      value: "2 → 1"
+      label: "reporting pages for providers, merged into one with the Sales lead"
     - type: "Adopted"
       size: "sm"
-      value: "Library published to the whole organisation"
-      label: "and the roadmap became the team's shared tracker"
+      value: "Roadmap became the team's shared tracker"
+      label: "and the component library was published to the whole organisation"
   planned:
     title: "How I would measure the portal"
     columns: ["Metric", "Event to track", "Why"]
@@ -92,10 +92,27 @@ sections:
         figures:
           # TODO(screenshots): the real FigJam board, blurred (16:9). Optional.
           - caption: "The actual FigJam board, blurred: it shows the scale of the work without revealing the plan."
+  - type: "dashboard"
+    eyebrow: "part 2 · platform update"
+    title: "Honest numbers for a low-traffic product"
+    text: "With the roadmap agreed, the first big item was the provider portal itself. Sales wanted one clear dashboard and a single reporting page for providers. Traffic was low, so every number had to be framed carefully. I explored several options with the Sales lead and narrowed them to one direction, built on four rules:"
+    list:
+      - "One reporting page instead of two"
+      - "Show every number, but declines only as a trend: with little traffic, one bad week is noise, not news"
+      - "No rankings or promises the business wasn't ready to stand behind"
+      - "Insight cards built only from data the platform already has, new ones marked BETA"
+    diagram:
+      beta: "BETA"
+    figure:
+      image: "/images/cfk-dashboard.webp"
+      alt: "Care for Kids provider portal: the Centre Report with leads, listing views, enquiry rate, tours and reviews, a leads trend and a postcode comparison"
+      width: 1440
+      height: 820
+      caption: "Wireframe of the dashboard direction"
   - type: "system"
-    eyebrow: "part 2 · design system"
-    title: "One system under two dozen screens"
-    intro: "The provider portal had grown screen by screen, without shared foundations. I set up a system from variables upward and applied it to the existing screens instead of redesigning them from zero."
+    eyebrow: "part 3 · design system"
+    title: "A design system to ship the update faster"
+    intro: "The portal had grown screen by screen, without shared foundations. To make the update faster to design and build, I set up a system from variables upward and applied it to the existing screens instead of redrawing them from zero."
     diagram:
       primitives:
         label: "1 · primitives"
@@ -117,8 +134,7 @@ sections:
         value: "~24"
         text: "Existing portal screens moved onto the system"
     figure:
-      caption: "The structure of the system, re-drawn. Portal screens are under NDA."
-      imageCaption: "The structure of the system, re-drawn."
+      caption: "The structure of the system, re-drawn."
     slots:
       - figures:
           # TODO(screenshots): the provider portal on the new design system (16:9).
@@ -140,28 +156,9 @@ sections:
     callout:
       badge: "AI"
       title: "An AI-assisted workflow, with me in charge of quality"
-      text: "Claude built the Figma variables, styles and components through Figma MCP. I set the requirements, reviewed every step and corrected what it got wrong, from the typeface and the size scale to missing components. That let one designer set up a system of this size within a week."
-  - type: "dashboard"
-    eyebrow: "part 3 · dashboard & reporting"
-    title: "Honest numbers for a low-traffic product"
-    text: "Sales wanted one clear dashboard and a single reporting page for providers. Traffic was low, so every number had to be framed carefully. I explored several options and iterated on them with the Sales lead."
-    list:
-      - "One reporting page instead of two"
-      - "Show the numbers, but show declines only as a trend line"
-      - "No ranking claims the business had not yet promised customers"
-      - "Insight cards built only from data the platform already has, new ones marked BETA"
-    diagram:
-      beta: "BETA"
-    figure:
-      # TODO(screenshots): dashboard, chosen direction (16:10, dummy data) replaces the wireframe.
-      caption: "A simplified wireframe of the dashboard direction, re-drawn without real data."
-      imageCaption: "The dashboard direction after the call with the Sales lead."
-    slots:
-      - figures:
-          # TODO(screenshots): reporting page (16:10, dummy data).
-          - caption: "One reporting page instead of two."
+      text: "Claude built the Figma variables, styles and components through Figma MCP. I set the requirements, reviewed every step and corrected what it got wrong, from the typeface and the size scale to missing components. That let one designer set up a system of this size within a week. I used the same workflow to generate design variants for testing hypotheses."
 learnings:
   - "Gathering input is only half the job. A roadmap starts to work once it is tied to the priorities leadership has already set."
-  - "With AI doing the execution, my value moved to requirements and review. The system is only as good as the corrections."
   - "With little traffic, how you frame data matters as much as the UI: show what you know, label what you don't."
+  - "With AI doing the execution, my value moved to requirements and review. The system is only as good as the corrections."
 ---

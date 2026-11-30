@@ -32,17 +32,15 @@ Stop after each phase, run it locally and tell me what to check in the browser.
 3. Відтепер кожна зміна на GitHub автоматично оновлює сайт.
 4. Власний домен — за бажанням, приблизно $10–15 на рік. Підключається в налаштуваннях проєкту на Vercel, розділ Domains.
 
-## 4. Аналітика
+## 4. Аналітика (Microsoft Clarity)
 
-1. **Microsoft Clarity:** clarity.microsoft.com → New project → скопіюй Project ID.
-2. **Google Analytics 4:** analytics.google.com → створи property → Web stream → скопіюй Measurement ID (вигляду `G-XXXXXXX`).
-3. **Vercel:** проєкт → Settings → Environment Variables → додай:
-   - `NEXT_PUBLIC_CLARITY_ID` = твій Project ID
-   - `NEXT_PUBLIC_GA_ID` = твій Measurement ID
-4. Перезапусти деплой (Deployments → Redeploy).
-5. На вкладці **Analytics** у Vercel натисни Enable — це перегляди без кук.
+1. На clarity.microsoft.com: New project → адреса сайту → скопіюй Project ID (коротка комбінація літер і цифр).
+2. Встав його в `content/home.json` у поле `"clarityId": ""` (між лапками) і збережи. Або додай змінну `NEXT_PUBLIC_CLARITY_ID` у Vercel → Settings → Environment Variables і зроби Redeploy.
+3. Через хвилину після деплою Clarity почне отримувати дані. Перші записи сесій з'являються в кабінеті приблизно за 30 хвилин.
 
-Без натиснутого «Accept» на банері Clarity і GA нічого не збирають, і це нормально: так працює згода.
+Як це працює: поки відвідувач не натиснув «Accept», Clarity працює без кук (бачить кліки і скрол, але не зв'язує візити). Після «Accept» вмикаються повні записи сесій. «Reject» або «Cookie settings» у футері повертають усе назад. Сторінка `/privacy` пояснює це відвідувачам.
+
+Google Analytics поки не підключений. Якщо знадобиться, банер і згода вже готові: треба лише додати сам GA.
 
 ## 5. Як потім правити тексти самій
 
@@ -55,6 +53,6 @@ Stop after each phase, run it locally and tell me what to check in the browser.
 
 ## Що ще лишилось на потім
 
-- **Скриншоти Care for Kids:** після дозволу компанії. Місця під них описані в `design/image-slots/`.
+- **Ще скриншоти Care for Kids (за бажанням):** вільні місця описані в `design/image-slots/` і в коментарях `TODO(screenshots)` у файлах кейсів.
 - **CV:** місяць завершення роботи в Cobalt.
 - **Твоє вичитування текстів:** після нього правки вносяться прямо в `content/`.

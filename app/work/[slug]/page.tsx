@@ -31,7 +31,7 @@ async function CaseContent({ params }: { params: PageProps<"/work/[slug]">["para
   return (
     <div className={styles.page}>
       <CaseHero data={data} />
-      <EvidencePanel evidence={data.evidence} />
+      {data.evidence ? <EvidencePanel evidence={data.evidence} /> : null}
       <CaseSections sections={data.sections} />
       <LearningsBand items={data.learnings} />
       <NextCase slug={next.slug} label={ui.nextCase} title={next.nextLabel} />

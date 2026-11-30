@@ -2,7 +2,7 @@
 # Edit any text between the quotes. Keep the quotes, dashes and indentation as they are.
 seo:
   title: "Aetlas: making carbon trading accessible — Yuliia Shevchenko"
-  description: "I designed a transparent B2B marketplace where companies discover, evaluate and commit to carbon credit projects, and where project developers manage that demand."
+  description: "I designed a B2B carbon credit marketplace with portals for corporate buyers and project developers, and coded the front-end that went into the production build."
 nextLabel: "Aetlas: making carbon trading accessible"
 breadcrumb: "Aetlas"
 pill: "B2B marketplace · Carbon credits"
@@ -18,47 +18,45 @@ meta:
     value: "Web"
   - label: "Users"
     value: "Corporate buyers, project developers"
-  - label: "Status"
-    value: "Designed, not launched"
+  - label: "Delivery"
+    value: "Front-end built for launch, used in the production build"
+  - label: "Year"
+    value: "2023"
 hero:
   kind: "image"
   image: "/images/ae.webp"
   alt: "Aetlas project developer portal: commitments by year and a table of buyer commitments"
-  width: 1800
-  height: 1249
+  width: 2304
+  height: 1598
   note:
     name: "Yuliia"
     text: "demand by year, at a glance"
     left: "58%"
     top: "30%"
 evidence:
-  intro: "The platform was not launched, so there are no usage numbers. Here is what the design delivered, and how I would measure success once it goes live."
-  minTile: 240
+  intro: "What I delivered, and how I would check that it works."
+  minTile: 260
   tiles:
-    - type: "Counted"
-      size: "lg"
-      value: "2 portals"
-      label: "one for corporate buyers, one for project developers, on one design system"
-    - type: "Counted"
-      size: "lg"
-      value: "9 data points"
-      label: "per project, side by side in one filterable table"
-    - type: "Counted"
-      size: "lg"
-      value: "2 deal types"
-      label: "pre-purchases and offtakes, compared in the same view"
+    - type: "Built"
+      size: "md"
+      value: "The whole deal cycle, on both sides"
+      label: "Buyers discover projects, compare them and commit to volumes per year. Developers publish offers, track commitments and issue green bonds from their offtakes. Two portals, one design system."
+    - type: "Built"
+      size: "md"
+      value: "Two deal types, compared like for like"
+      label: "A pre-purchase is paid upfront for credits delivered later; an offtake is paid on delivery. Price and risk differ, so every project shows both side by side, along with how much delivery is insured."
     - type: "Built"
       dark: true
       size: "md"
-      value: "Front-end prototype built by me"
-      label: "so the team could validate flows in the browser, not only in Figma"
+      value: "Design that shipped as code"
+      label: "I coded the front-end myself, and the back-end developer used it in the production build. Nobody rebuilt it from mockups, so nothing got lost in handoff."
   planned:
     title: "How I would measure it"
-    columns: ["Metric", "Event to track", "Why"]
+    columns: ["Metric", "Event to track", "What it tests"]
     rows:
-      - ["Project view → commitment", "project_viewed → commitment_submitted", "Shows whether buyers trust the data enough to act"]
-      - ["Projects saved per buyer", "project_saved", "Shows whether shortlisting and comparison work"]
-      - ["Developer offers published", "offer_started → offer_published", "The supply side of the marketplace"]
+      - ["Projects shortlisted per buyer", "project_saved", "Decision 1: do buyers shortlist straight from the comparison table?"]
+      - ["Project view → commitment", "project_viewed → commitment_submitted", "Decision 2: do buyers commit without leaving to double-check the data?"]
+      - ["Offers published by developers", "offer_started → offer_published", "Decision 3: can developers put supply on the market on their own?"]
 sections:
   - type: "notes"
     eyebrow: "context"
@@ -87,18 +85,24 @@ sections:
         text: "Complex financial and environmental data had to become structured and digestible, so businesses can evaluate projects side by side with confidence."
         image: "/images/ae1.webp"
         alt: "Corporate buyer view: table of carbon removal projects with vintages, prices, insured delivery and tonnage"
+        width: 1520
+        height: 914
         caption: "Vintages, pre-purchase and offtake prices, insured delivery and tonnage, with filters, search and export."
       - label: "Decision 2"
         title: "Keep the trust signals next to the commitment"
         text: "Carbon trading needs trust and transparent data before a company commits, so verification and project details stay in view while the buyer decides."
         image: "/images/ae2.webp"
         alt: "Project details next to a purchase commitment form with amounts per year"
+        width: 1520
+        height: 914
         caption: "Project details and the purchase commitment on one screen, with amounts per year."
       - label: "Decision 3"
         title: "Design the seller side as carefully as the buyer side"
         text: "A marketplace needs both sides to work. Project developers get their own portal for commitments, offers and digital offtakes."
         image: "/images/ae3.webp"
         alt: "Project developer view: digital offtakes as project cards with an Issue Green Bond action"
+        width: 1520
+        height: 914
         caption: "Digital offtakes as project cards, each with its own Issue Green Bond action."
   - type: "figure"
     eyebrow: "design system"
@@ -106,6 +110,8 @@ sections:
     figure:
       image: "/images/ae4.webp"
       alt: "Aetlas design system pages: buttons, links, switchers, social buttons, text fields and text areas"
+      width: 2304
+      height: 1384
       caption: "Buttons, links, switchers, text fields and text areas with their variants and states."
 learnings:
   - "B2B products need a strong focus on clarity, structure and support for decision-making."

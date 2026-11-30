@@ -13,9 +13,16 @@ export default function Changelog() {
       </div>
       <ol className={styles.list}>
         {changelog.items.map((item, i) => (
-          <li key={item.v} className={styles.row}>
-            <span className={i === 0 ? `${styles.tag} ${styles.tagLatest}` : styles.tag}>{item.v}</span>
-            <span className={styles.when}>{item.when}</span>
+          <li key={`${item.when}-${item.role}`} className={styles.row}>
+            <span className={styles.whenCell}>
+              <span className={styles.when}>{item.when}</span>
+              {i === 0 ? (
+                <span className={styles.latest}>
+                  <span aria-hidden="true" className={styles.latestDot} />
+                  {changelog.latest}
+                </span>
+              ) : null}
+            </span>
             <span className={styles.entry}>
               <span className={styles.role}>{item.role}</span>
               <span className={styles.text}>{item.text}</span>

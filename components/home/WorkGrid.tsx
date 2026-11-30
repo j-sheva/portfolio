@@ -25,8 +25,8 @@ function Cover({ cover, alt }: { cover: string; alt?: string }) {
     <Image
       src={cover}
       alt={alt ?? ""}
-      width={1800}
-      height={1249}
+      width={1320}
+      height={748}
       sizes="(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 380px"
       className={styles.image}
     />
