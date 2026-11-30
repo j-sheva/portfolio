@@ -3,6 +3,7 @@ import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme";
 import { HomeScope } from "./home/HomeState";
+import ThemeScope from "./ThemeScope";
 
 type Props = {
   children: React.ReactNode;
@@ -28,10 +29,10 @@ export default function SiteShell({ children, interactive = false }: Props) {
     // Case pages and others take the mode and accent picked on the home page
     // (or the system's light/dark setting if nothing was picked yet).
     return (
-      <div className="theme-scope" data-mode="light" data-accent="coral" suppressHydrationWarning>
+      <ThemeScope>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         {content}
-      </div>
+      </ThemeScope>
     );
   }
 

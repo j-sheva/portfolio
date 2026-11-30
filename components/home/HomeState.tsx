@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useLayoutEffect, useRef, useState } from "react";
 import { AUDIENCES, type Audience } from "@/lib/content";
 import { track } from "@/lib/analytics";
 import { ACCENTS, MODES, STORAGE_KEY, type Accent, type Mode } from "@/lib/theme";
@@ -70,7 +70,8 @@ export function HomeScope({ children }: { children: React.ReactNode }) {
   const [top, setTop] = useState<string | null>(null);
   const drag = useRef<Drag | null>(null);
 
-  useEffect(() => {
+  // Layout effect: applies the stored theme before paint, also after in-app navigation.
+  useLayoutEffect(() => {
     const stored = readStored();
     const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     // Sync with what the boot script already applied to the DOM.
