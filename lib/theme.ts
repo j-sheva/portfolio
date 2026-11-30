@@ -23,10 +23,3 @@ export const THEME_BOOT_SCRIPT = `(function(){try{var el=document.currentScript.
   ACCENTS,
 )}.indexOf(s.accent)>-1)el.setAttribute("data-accent",s.accent)}catch(e){}})();`;
 
-/**
- * Case pages stay light, but take the accent picked on the home page,
- * so sticky notes and the Email button match what the visitor chose.
- */
-export const ACCENT_BOOT_SCRIPT = `(function(){try{var el=document.currentScript.parentElement;var s=JSON.parse(localStorage.getItem(${JSON.stringify(
-  STORAGE_KEY,
-)})||"{}");if(${JSON.stringify(ACCENTS)}.indexOf(s.accent)>-1)el.setAttribute("data-accent",s.accent)}catch(e){}})();`;

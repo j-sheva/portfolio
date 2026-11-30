@@ -29,13 +29,13 @@ export function SketchArrow({ flip }: { flip?: boolean }) {
     <div aria-hidden="true" className={styles.arrow}>
       {flip ? (
         <svg width="56" height="28" viewBox="0 0 64 32">
-          <path d="M60 18 C 46 6, 30 28, 12 14" fill="none" stroke="#5B564D" strokeWidth="2.5" strokeLinecap="round" />
-          <path d="M20 10 L11 14 L17 22" fill="none" stroke="#5B564D" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M60 18 C 46 6, 30 28, 12 14" fill="none" style={{ stroke: "var(--muted)" }} strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M20 10 L11 14 L17 22" fill="none" style={{ stroke: "var(--muted)" }} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       ) : (
         <svg width="48" height="24" viewBox="0 0 64 32">
-          <path d="M4 18 C 18 6, 34 28, 52 14" fill="none" stroke="#5B564D" strokeWidth="2.5" strokeLinecap="round" />
-          <path d="M44 10 L53 14 L47 22" fill="none" stroke="#5B564D" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M4 18 C 18 6, 34 28, 52 14" fill="none" style={{ stroke: "var(--muted)" }} strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M44 10 L53 14 L47 22" fill="none" style={{ stroke: "var(--muted)" }} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       )}
     </div>

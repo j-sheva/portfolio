@@ -47,13 +47,6 @@
   height: auto;
 }
 
-.caption {
-  margin-top: 14px;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--muted);
-}
 
 .text {
   flex: 999 1 440px;

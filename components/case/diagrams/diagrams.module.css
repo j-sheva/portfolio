@@ -1,7 +1,7 @@
 .label {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #5b564d;
+  color: var(--muted);
 }
 
 .arrow {
@@ -54,9 +54,9 @@
 .matrix {
   position: relative;
   aspect-ratio: 1 / 1;
-  border-left: 2px solid #1c1a17;
-  border-bottom: 2px solid #1c1a17;
-  background: linear-gradient(#efebe1, #efebe1) top left / 50% 50% no-repeat;
+  border-left: 2px solid var(--text);
+  border-bottom: 2px solid var(--text);
+  background: linear-gradient(var(--raised), var(--raised)) top left / 50% 50% no-repeat;
 }
 
 .dot {
@@ -72,7 +72,7 @@
   top: 6px;
   font-family: var(--font-mono);
   font-size: 10px;
-  color: #8a2e0a;
+  color: var(--accent-ink);
 }
 
 .roadmapCol {
@@ -89,7 +89,7 @@
   align-items: center;
   font-family: var(--font-mono);
   font-size: 11px;
-  color: #5b564d;
+  color: var(--muted);
 }
 
 .ganttRow {
@@ -115,13 +115,13 @@
 
 .chat {
   flex: 1 1 320px;
-  border: 1px solid #ddd7ca;
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 18px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  background: #f5f2ea;
+  background: var(--bg);
 }
 
 .chatHead {
@@ -134,13 +134,13 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: #1c1a17;
+  background: var(--text);
 }
 
 .question {
   align-self: flex-end;
   max-width: 80%;
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 12px 12px 4px 12px;
   padding: 10px 12px;
   font-size: 14px;
@@ -155,7 +155,7 @@
 .answerLines > span {
   height: 8px;
   border-radius: 4px;
-  background: #c9c1b1;
+  background: var(--dash);
 }
 
 .sourceChip {
@@ -167,13 +167,13 @@
   font-size: 12px;
   padding: 5px 10px;
   border-radius: 999px;
-  background: #ff8a65;
-  color: #111214;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .page {
   flex: 1 1 320px;
-  border: 1px solid #ddd7ca;
+  border: 1px solid var(--border);
   border-radius: 14px;
   overflow: hidden;
   display: flex;
@@ -184,14 +184,14 @@
   display: flex;
   gap: 6px;
   padding: 10px 12px;
-  background: #efebe1;
+  background: var(--raised);
 }
 
 .pageBar > span {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #c9c1b1;
+  background: var(--dash);
 }
 
 .pageBody {
@@ -206,7 +206,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  border: 1px solid #efebe1;
+  border: 1px solid var(--raised);
   border-radius: 8px;
   padding: 10px 12px;
 }
@@ -230,7 +230,7 @@
 }
 
 .plainTag {
-  color: #5b564d;
+  color: var(--muted);
 }
 
 /* Token architecture */
@@ -243,7 +243,7 @@
 
 .layer {
   border-radius: 10px;
-  background: #f5f2ea;
+  background: var(--bg);
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -253,26 +253,26 @@
 .layerLabel {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #c2410c;
+  color: var(--accent-ink);
 }
 
 .layerText {
   font-size: 14px;
   line-height: 1.4;
-  color: #3f3b35;
+  color: var(--text-secondary);
 }
 
 .layerDark {
-  background: #1c1a17;
-  color: #f5f2ea;
+  background: var(--panel);
+  color: var(--panel-text);
 }
 
 .layerDark .layerLabel {
-  color: #ff8a65;
+  color: var(--accent);
 }
 
 .layerDark .layerText {
-  color: #cfc8ba;
+  color: var(--panel-muted);
 }
 
 .layerValue {
@@ -317,12 +317,12 @@
   padding: 4px 8px;
   border-radius: 6px;
   font-size: 11px;
-  border: 1px solid #c9c1b1;
+  border: 1px solid var(--dash);
 }
 
 .componentChips > .componentChip0 {
-  background: #1c1a17;
-  color: #ffffff;
+  background: var(--text);
+  color: var(--bg);
   border-color: transparent;
 }
 
@@ -334,8 +334,8 @@
 
 /* Wireframes */
 .wire {
-  background: #ffffff;
-  border: 1px solid #ddd7ca;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 18px;
   display: flex;
@@ -354,14 +354,14 @@
   width: 120px;
   height: 10px;
   border-radius: 5px;
-  background: #1c1a17;
+  background: var(--text);
 }
 
 .wireButton {
   width: 70px;
   height: 24px;
   border-radius: 6px;
-  border: 1px solid #ddd7ca;
+  border: 1px solid var(--border);
 }
 
 .kpis {
@@ -377,7 +377,7 @@
 }
 
 .wireCard {
-  border: 1px solid #efebe1;
+  border: 1px solid var(--raised);
   border-radius: 10px;
   padding: 12px;
   display: flex;
@@ -386,7 +386,7 @@
 }
 
 .wireBeta {
-  border: 1px dashed #ff8a65;
+  border: 1px dashed var(--accent);
 }
 
 .betaTag {
@@ -406,17 +406,17 @@
 }
 
 .lineMuted {
-  background: #c9c1b1;
+  background: var(--dash);
 }
 
 .lineFaint {
-  background: #efebe1;
+  background: var(--raised);
 }
 
 .lineValue {
   height: 16px;
   border-radius: 4px;
-  background: #1c1a17;
+  background: var(--text);
 }
 
 .chart {
@@ -429,7 +429,7 @@
   width: 50%;
   height: 12px;
   border-radius: 6px;
-  background: #1c1a17;
+  background: var(--text);
 }
 
 .calcRow {
@@ -448,7 +448,7 @@
 }
 
 .calcResult {
-  border: 1px solid #efebe1;
+  border: 1px solid var(--raised);
   gap: 8px;
 }
 
@@ -459,9 +459,9 @@
 }
 
 .calcNext {
-  border: 1.5px solid #ff8a65;
+  border: 1.5px solid var(--accent);
   gap: 10px;
-  background: #fff4ef;
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
 }
 
 .calcNextLabel {
@@ -473,8 +473,8 @@
   align-self: flex-start;
   padding: 8px 12px;
   border-radius: 8px;
-  background: #ff8a65;
-  color: #111214;
+  background: var(--accent);
+  color: var(--on-accent);
   font-size: 13px;
   font-weight: 600;
 }
@@ -486,7 +486,7 @@
 }
 
 .faq {
-  border: 1px solid #efebe1;
+  border: 1px solid var(--raised);
   border-radius: 8px;
   padding: 10px 12px;
   font-size: 13px;
@@ -546,7 +546,7 @@
 }
 
 .rankFirst {
-  background: #ff8a65;
+  background: var(--accent);
 }
 
 .rankAvatar {
@@ -608,7 +608,7 @@
 }
 
 .planBest {
-  border: 2px solid #ff8a65;
+  border: 2px solid var(--accent);
 }
 
 .planBadge {
@@ -617,8 +617,8 @@
   font-weight: 700;
   padding: 2px 6px;
   border-radius: 4px;
-  background: #ff8a65;
-  color: #111214;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .planLine,
@@ -647,8 +647,8 @@
 }
 
 .phoneCtaAccent {
-  background: #ff8a65;
-  color: #111214;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 /* Real screenshot in place of the drawn AI chat. */
@@ -658,5 +658,5 @@
   max-width: 100%;
   height: auto;
   border-radius: 14px;
-  border: 1px solid #ddd7ca;
+  border: 1px solid var(--border);
 }

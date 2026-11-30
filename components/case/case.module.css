@@ -1,4 +1,4 @@
-/* Case pages use the light palette only, with literal values from the designs. */
+/* Case pages follow the mode and accent picked on the home page (tokens in app/globals.css). */
 
 .page {
   max-width: var(--max-width);
@@ -10,7 +10,7 @@
 }
 
 .page a:hover {
-  color: #c2410c;
+  color: var(--accent-ink);
 }
 
 /* Hero */
@@ -26,11 +26,11 @@
   gap: 8px;
   font-family: var(--font-mono);
   font-size: 13px;
-  color: #5b564d;
+  color: var(--muted);
 }
 
 .breadcrumb a {
-  color: #5b564d;
+  color: var(--muted);
 }
 
 .heroTop {
@@ -54,8 +54,8 @@
   font-family: var(--font-mono);
   font-size: 13px;
   padding: 6px 10px;
-  border: 1px solid #ddd7ca;
-  background: #ffffff;
+  border: 1px solid var(--border);
+  background: var(--surface);
   border-radius: 10px;
 }
 
@@ -73,7 +73,7 @@
   max-width: 56ch;
   font-size: 19px;
   line-height: 1.6;
-  color: #5b564d;
+  color: var(--muted);
   text-wrap: pretty;
 }
 
@@ -83,8 +83,8 @@
   display: grid;
   gap: 10px 14px;
   font-size: 15px;
-  background: #ffffff;
-  border: 1px solid #ddd7ca;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 20px;
 }
@@ -96,7 +96,7 @@
 .metaRow dt {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #5b564d;
+  color: var(--muted);
   padding-top: 2px;
 }
 
@@ -129,8 +129,8 @@
 
 .heroNoteBubble {
   margin-left: 16px;
-  background: #ffffff;
-  color: #1c1a17;
+  background: var(--surface);
+  color: var(--text);
   font-size: 14px;
   font-weight: 500;
   padding: 10px 14px;
@@ -140,7 +140,7 @@
 }
 
 .heroNoteBubble strong {
-  color: #c2410c;
+  color: var(--accent-ink);
 }
 
 @media (max-width: 760px) {
@@ -150,8 +150,8 @@
 }
 
 .heroDiagram {
-  background: #ffffff;
-  border: 1px solid #ddd7ca;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 18px;
   padding: clamp(20px, 3vw, 36px);
   box-shadow: 0 2px 4px rgba(20, 18, 15, 0.05), 0 24px 60px rgba(20, 18, 15, 0.1);
@@ -166,13 +166,13 @@
   margin: -16px 0 0;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #5b564d;
+  color: var(--muted);
 }
 
 /* Evidence */
 .evidence {
-  background: #ffffff;
-  border: 1px solid #ddd7ca;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: clamp(20px, 3vw, 32px);
   display: flex;
@@ -210,8 +210,8 @@
 }
 
 .typeMeasured {
-  background: #ff8a65;
-  color: #111214;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .typeCounted {
@@ -225,8 +225,8 @@
 }
 
 .typePlanned {
-  border: 1px dashed #a39b8b;
-  color: #5b564d;
+  border: 1px dashed var(--dash);
+  color: var(--muted);
   padding: 3px 7px;
 }
 
@@ -234,7 +234,7 @@
   margin: 0;
   font-size: 15px;
   line-height: 1.55;
-  color: #5b564d;
+  color: var(--muted);
   max-width: 72ch;
 }
 
@@ -242,7 +242,7 @@
   margin: 0;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #5b564d;
+  color: var(--muted);
 }
 
 .tiles {
@@ -251,7 +251,7 @@
 }
 
 .tile {
-  background: #f5f2ea;
+  background: var(--bg);
   border-radius: 10px;
   padding: 20px;
   display: flex;
@@ -260,8 +260,8 @@
 }
 
 .tileDark {
-  background: #1c1a17;
-  color: #f5f2ea;
+  background: var(--panel);
+  color: var(--panel-text);
 }
 
 .tileTag {
@@ -309,17 +309,17 @@
 
 .tileDark .valueXl,
 .tileDark .valueLg {
-  color: #ff8a65;
+  color: var(--accent);
 }
 
 .tileLabel {
   font-size: 15px;
   line-height: 1.45;
-  color: #3f3b35;
+  color: var(--text-secondary);
 }
 
 .tileDark .tileLabel {
-  color: #cfc8ba;
+  color: var(--panel-muted);
 }
 
 .tileDark.tileXl .tileLabel {
@@ -329,11 +329,11 @@
 .tileNote {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #cfc8ba;
+  color: var(--panel-muted);
 }
 
 .planned {
-  border: 1.5px dashed #c9c1b1;
+  border: 1.5px dashed var(--dash);
   border-radius: 10px;
   padding: 18px 20px;
   display: flex;
@@ -368,15 +368,15 @@
   text-align: left;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #5b564d;
+  color: var(--muted);
   font-weight: 500;
   padding: 8px 12px;
-  border-bottom: 1px solid #ddd7ca;
+  border-bottom: 1px solid var(--border);
 }
 
 .plannedTable td {
   padding: 10px 12px;
-  border-bottom: 1px solid #efebe1;
+  border-bottom: 1px solid var(--raised);
 }
 
 .plannedTable th:first-child,
@@ -399,7 +399,7 @@
 }
 
 .plannedTable td:last-child {
-  color: #3f3b35;
+  color: var(--text-secondary);
 }
 
 .plannedTable tr:last-child td {
@@ -424,7 +424,7 @@
 .eyebrow {
   font-family: var(--font-mono);
   font-size: 13px;
-  color: #c2410c;
+  color: var(--accent-ink);
 }
 
 .sectionTitle {
@@ -439,14 +439,14 @@
   max-width: 66ch;
   font-size: 17px;
   line-height: 1.65;
-  color: #3f3b35;
+  color: var(--text-secondary);
 }
 
 .goal {
   margin: 0;
   align-self: flex-start;
-  background: #ffffff;
-  border: 1px solid #ddd7ca;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 16px 20px;
   font-size: 17px;
@@ -455,7 +455,7 @@
 }
 
 .goal strong {
-  color: #c2410c;
+  color: var(--accent-ink);
 }
 
 /* Figures */
@@ -476,13 +476,13 @@
 .captionSans {
   font-size: 14px;
   line-height: 1.5;
-  color: #5b564d;
+  color: var(--muted);
 }
 
 .captionMono {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #5b564d;
+  color: var(--muted);
 }
 
 .slotGrid {
@@ -491,8 +491,8 @@
 }
 
 .diagramCard {
-  background: #ffffff;
-  border: 1px solid #ddd7ca;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: clamp(18px, 3vw, 28px);
   gap: 16px;
@@ -509,7 +509,7 @@
 .note {
   position: relative;
   background: var(--sticky-bg);
-  color: #1c1a17;
+  color: var(--text);
   border-radius: 4px;
   box-shadow: 0 16px 22px -14px rgba(20, 18, 15, 0.45);
   display: flex;
@@ -563,13 +563,13 @@
 .noteEyebrow {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #3f3b35;
+  color: var(--text-secondary);
 }
 
 .noteText {
   font-size: 14px;
   line-height: 1.45;
-  color: #3f3b35;
+  color: var(--text-secondary);
 }
 
 .noteSign {
@@ -578,15 +578,15 @@
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: #3f3b35;
+  color: var(--text-secondary);
 }
 
 .noteAvatar {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #1c1a17;
-  color: #ffffff;
+  background: var(--text);
+  color: var(--bg);
   font-size: 10px;
   font-weight: 700;
   display: flex;
@@ -625,7 +625,7 @@
   margin: 0;
   font-size: 17px;
   line-height: 1.6;
-  color: #3f3b35;
+  color: var(--text-secondary);
 }
 
 .decisionFigure {
@@ -640,8 +640,8 @@
 }
 
 .card {
-  background: #ffffff;
-  border: 1px solid #ddd7ca;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 24px;
   display: flex;
@@ -656,13 +656,13 @@
 .cardKind {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #5b564d;
+  color: var(--muted);
 }
 
 .cardEyebrow {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #c2410c;
+  color: var(--accent-ink);
 }
 
 .cardTitle {
@@ -676,7 +676,7 @@
   margin: 0;
   font-size: 16px;
   line-height: 1.6;
-  color: #3f3b35;
+  color: var(--text-secondary);
 }
 
 .appMetric {
@@ -684,7 +684,7 @@
   display: flex;
   align-items: baseline;
   gap: 10px;
-  border-top: 1px solid #efebe1;
+  border-top: 1px solid var(--raised);
   padding-top: 14px;
 }
 
@@ -692,12 +692,12 @@
   font-size: 32px;
   font-weight: 600;
   letter-spacing: -0.03em;
-  color: #c2410c;
+  color: var(--accent-ink);
 }
 
 .appMetricLabel {
   font-size: 14px;
-  color: #5b564d;
+  color: var(--muted);
 }
 
 .systemStrip {
@@ -705,8 +705,8 @@
   flex-wrap: wrap;
   gap: 20px;
   align-items: center;
-  background: #ffffff;
-  border: 1px solid #ddd7ca;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 24px;
 }
@@ -730,7 +730,7 @@
 .themeName {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #5b564d;
+  color: var(--muted);
 }
 
 .themeRow {
@@ -757,6 +757,7 @@
 .themeButton0 {
   background: #1c1a17;
   color: #f5f2ea;
+  box-shadow: inset 0 0 0 1px var(--border);
 }
 
 .themeButton1 {
@@ -770,8 +771,8 @@
 }
 
 .toolCard {
-  background: #ffffff;
-  border: 1px solid #ddd7ca;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 22px;
   display: flex;
@@ -788,7 +789,7 @@
 .toolText {
   font-size: 15px;
   line-height: 1.55;
-  color: #3f3b35;
+  color: var(--text-secondary);
 }
 
 /* AI callout */
@@ -797,8 +798,8 @@
   flex-wrap: wrap;
   gap: 20px;
   align-items: flex-start;
-  background: #fff4ef;
-  border: 1px solid #ffd2c2;
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--surface));
   border-radius: 14px;
   padding: 22px 24px;
 }
@@ -808,8 +809,8 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #ff8a65;
-  color: #111214;
+  background: var(--accent);
+  color: var(--on-accent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -831,7 +832,7 @@
 .calloutBody {
   font-size: 16px;
   line-height: 1.6;
-  color: #3f3b35;
+  color: var(--text-secondary);
 }
 
 /* Text + figure splits */
@@ -878,8 +879,8 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #ff8a65;
-  color: #111214;
+  background: var(--accent);
+  color: var(--on-accent);
   font-size: 12px;
   font-weight: 700;
   display: flex;
@@ -948,8 +949,8 @@
 /* Audit table */
 .auditTable {
   overflow-x: auto;
-  background: #ffffff;
-  border: 1px solid #ddd7ca;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 14px;
 }
 
@@ -965,15 +966,15 @@
   text-align: left;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #5b564d;
+  color: var(--muted);
   font-weight: 500;
   padding: 14px 20px;
-  border-bottom: 1px solid #ddd7ca;
+  border-bottom: 1px solid var(--border);
 }
 
 .auditTable td {
   padding: 16px 20px;
-  border-bottom: 1px solid #efebe1;
+  border-bottom: 1px solid var(--raised);
 }
 
 .auditTable tr:last-child td {
@@ -985,7 +986,7 @@
 }
 
 .auditRecommendation {
-  color: #3f3b35;
+  color: var(--text-secondary);
 }
 
 .auditStatus {
@@ -1007,8 +1008,8 @@
 
 .step {
   flex: 1 1 200px;
-  background: #ffffff;
-  border: 1px solid #ddd7ca;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 20px;
   display: flex;
@@ -1017,19 +1018,19 @@
 }
 
 .stepFirst {
-  background: #1c1a17;
-  border-color: #1c1a17;
-  color: #f5f2ea;
+  background: var(--panel);
+  border-color: var(--panel);
+  color: var(--panel-text);
 }
 
 .stepLabel {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #c2410c;
+  color: var(--accent-ink);
 }
 
 .stepFirst .stepLabel {
-  color: #ff8a65;
+  color: var(--accent);
 }
 
 .stepTitle {
@@ -1039,16 +1040,16 @@
 
 .stepText {
   font-size: 14px;
-  color: #5b564d;
+  color: var(--muted);
 }
 
 .stepFirst .stepText {
-  color: #cfc8ba;
+  color: var(--panel-muted);
 }
 
 .stepArrow {
   font-size: 22px;
-  color: #5b564d;
+  color: var(--muted);
 }
 
 @media (max-width: 760px) {
@@ -1059,8 +1060,8 @@
 
 /* Learnings */
 .learnings {
-  background: #1c1a17;
-  color: #f5f2ea;
+  background: var(--panel);
+  color: var(--panel-text);
   border-radius: 14px;
   padding: clamp(24px, 4vw, 40px);
   display: grid;
@@ -1080,7 +1081,7 @@
   margin: 0;
   font-size: 16px;
   line-height: 1.6;
-  color: #cfc8ba;
+  color: var(--panel-muted);
 }
 
 /* Next case */
@@ -1090,8 +1091,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  background: #ffffff;
-  border: 1px solid #ddd7ca;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 28px;
   text-decoration: none;
@@ -1106,7 +1107,7 @@
 .nextLabel {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #5b564d;
+  color: var(--muted);
 }
 
 .nextTitle {
@@ -1119,8 +1120,8 @@
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: #ff8a65;
-  color: #111214;
+  background: var(--accent);
+  color: var(--on-accent);
   display: flex;
   align-items: center;
   justify-content: center;
