@@ -32,15 +32,17 @@ Stop after each phase, run it locally and tell me what to check in the browser.
 3. Відтепер кожна зміна на GitHub автоматично оновлює сайт.
 4. Власний домен — за бажанням, приблизно $10–15 на рік. Підключається в налаштуваннях проєкту на Vercel, розділ Domains.
 
-## 4. Аналітика (Microsoft Clarity)
+## 4. Аналітика (Microsoft Clarity і Google Analytics)
 
-1. На clarity.microsoft.com: New project → адреса сайту → скопіюй Project ID (коротка комбінація літер і цифр).
-2. Встав його в `content/home.json` у поле `"clarityId": ""` (між лапками) і збережи. Або додай змінну `NEXT_PUBLIC_CLARITY_ID` у Vercel → Settings → Environment Variables і зроби Redeploy.
-3. Через хвилину після деплою Clarity почне отримувати дані. Перші записи сесій з'являються в кабінеті приблизно за 30 хвилин.
+ID обох інструментів лежать у `content/home.json` у блоці `meta`:
+- `"clarityId"`: Project ID з clarity.microsoft.com (Settings → Overview);
+- `"gaId"`: Measurement ID з analytics.google.com (Admin → Data streams), має вигляд `G-XXXXXXXXXX`.
 
-Як це працює: поки відвідувач не натиснув «Accept», Clarity працює без кук (бачить кліки і скрол, але не зв'язує візити). Після «Accept» вмикаються повні записи сесій. «Reject» або «Cookie settings» у футері повертають усе назад. Сторінка `/privacy` пояснює це відвідувачам.
+Їх також можна задати змінними `NEXT_PUBLIC_CLARITY_ID` і `NEXT_PUBLIC_GA_ID` у Vercel → Settings → Environment Variables (тоді зроби Redeploy). Якщо ID порожній, інструмент просто не вантажиться.
 
-Google Analytics поки не підключений. Якщо знадобиться, банер і згода вже готові: треба лише додати сам GA.
+Як працює згода: поки відвідувач не натиснув «Accept», обидва інструменти працюють без кук (Clarity у режимі без кук, Google Analytics через Consent Mode v2 зі значенням «denied»). Після «Accept» вмикаються куки, записи сесій у Clarity і власні події (відкриття кейсу, завантаження CV, зміна теми тощо). «Reject» або «Cookie settings» у футері повертають усе назад і видаляють куки аналітики. Сторінка `/privacy` пояснює це відвідувачам.
+
+Перші дані в Clarity з'являються приблизно через 30 хвилин, у Google Analytics у звіті Realtime одразу, а в звичайних звітах приблизно через добу.
 
 ## 5. Як потім правити тексти самій
 

@@ -1,12 +1,26 @@
 import Script from "next/script";
-import { clarityBootScript } from "@/lib/consent";
+import { clarityBootScript, googleBootScript } from "@/lib/consent";
 
-/** Microsoft Clarity. Without NEXT_PUBLIC_CLARITY_ID (or meta.clarityId in content/home.json) nothing loads. */
-export default function Analytics({ clarityId }: { clarityId?: string }) {
-  if (!clarityId) return null;
+type Props = { clarityId?: string; gaId?: string };
+
+/**
+ * Microsoft Clarity and Google Analytics 4. A tool without an ID loads nothing.
+ * IDs: NEXT_PUBLIC_CLARITY_ID / NEXT_PUBLIC_GA_ID, or meta.clarityId / meta.gaId in content/home.json.
+ * Never give a script the id "clarity" or "gtag": the browser exposes element ids on window.
+ */
+export default function Analytics({ clarityId, gaId }: Props) {
   return (
-    <Script id="ms-clarity-boot" strategy="afterInteractive">
-      {clarityBootScript(clarityId)}
-    </Script>
+    <>
+      {gaId ? (
+        <Script id="ga4-boot" strategy="afterInteractive">
+          {googleBootScript(gaId)}
+        </Script>
+      ) : null}
+      {clarityId ? (
+        <Script id="ms-clarity-boot" strategy="afterInteractive">
+          {clarityBootScript(clarityId)}
+        </Script>
+      ) : null}
+    </>
   );
 }

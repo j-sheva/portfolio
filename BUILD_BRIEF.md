@@ -133,7 +133,7 @@ Visitors are mostly in the EU, so nothing that sets cookies runs before consent.
 2. Home page without interactions (static, matches the design at 1440px and on mobile).
 3. Home interactions: Inspector, grid overlay, drag + stickers, cursors, card hover.
 4. Case pages from MDX, all six, with the Next case loop.
-5. Consent banner, GA4, Clarity, Vercel Analytics, events, privacy page. (Done Nov 2026 for Clarity: `lib/consent.ts`, `components/CookieBanner.tsx`, `components/Analytics.tsx`, `/privacy`. Clarity loads cookieless with consentv2 denied, and switches to analytics_Storage granted only after Accept. GA4 and Vercel Analytics not added yet.)
+5. Consent banner, GA4, Clarity, Vercel Analytics, events, privacy page. (Done Nov 2026 for Clarity: `lib/consent.ts`, `components/CookieBanner.tsx`, `components/Analytics.tsx`, `/privacy`. Clarity loads cookieless with consentv2 denied, and switches to analytics_Storage granted only after Accept. GA4 added the same way: Consent Mode v2 defaults denied (ads always denied), `analytics_storage` granted on Accept, `_ga` cookies cleared on Reject. Vercel Analytics not added.)
 6. SEO, accessibility and performance pass; push to GitHub; Vercel deploy instructions.
 
 Open items Yuliia will fill later (leave TODO comments, not visible text): Care for Kids screenshots, the exact month Cobalt ended (CV only), any wording she changes after review.

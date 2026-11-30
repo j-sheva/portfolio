@@ -25,7 +25,10 @@ export default function RootLayout({
       <body>
         {children}
         <CookieBanner />
-        <Analytics clarityId={process.env.NEXT_PUBLIC_CLARITY_ID || meta.clarityId} />
+        <Analytics
+          clarityId={process.env.NEXT_PUBLIC_CLARITY_ID || meta.clarityId}
+          gaId={process.env.NEXT_PUBLIC_GA_ID || meta.gaId}
+        />
       </body>
     </html>
   );

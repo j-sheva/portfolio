@@ -5,26 +5,26 @@
     {
       "title": "What I use",
       "paragraphs": [
-        "This site uses Microsoft Clarity to understand how visitors use it: which pages they open, where they click and how far they scroll. It helps me see whether the portfolio is clear and easy to read.",
-        "I don't use ads, and nothing is shared with advertising networks."
+        "This site uses Microsoft Clarity and Google Analytics to understand how visitors use it: which pages they open, where they click and how far they scroll. It helps me see whether the portfolio is clear and easy to read.",
+        "I don't use ads. Advertising features in Google Analytics stay off, and nothing is shared with advertising networks."
       ]
     },
     {
       "title": "Before you choose",
       "paragraphs": [
-        "Until you accept, Clarity runs without cookies. It doesn't store anything on your device, and it can't tell one visit from the next."
+        "Until you accept, both tools run without cookies. They don't store anything on your device and can't tell one visit from the next. Google Analytics only receives anonymous signals without identifiers."
       ]
     },
     {
       "title": "If you accept",
       "paragraphs": [
-        "Clarity sets its own cookies so it can connect the pages of one visit and record anonymised session replays. Text you type is masked. Microsoft processes this data as described in its privacy statement: https://privacy.microsoft.com/privacystatement"
+        "Clarity and Google Analytics set their own cookies so they can connect the pages of one visit, count returning visitors and, in Clarity, record anonymised session replays. Text you type is masked. Microsoft and Google process this data as described in their privacy statements: https://privacy.microsoft.com/privacystatement and https://policies.google.com/privacy"
       ]
     },
     {
       "title": "If you reject",
       "paragraphs": [
-        "Clarity removes its cookies and goes back to running without them."
+        "Both tools stop using cookies, and the analytics cookies this site set are removed."
       ]
     },
     {
