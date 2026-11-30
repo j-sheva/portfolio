@@ -25,10 +25,13 @@ export default function RootLayout({
       <body>
         {children}
         <CookieBanner />
-        <Analytics
-          clarityId={process.env.NEXT_PUBLIC_CLARITY_ID || meta.clarityId}
-          gaId={process.env.NEXT_PUBLIC_GA_ID || meta.gaId}
-        />
+        {/* No analytics on Vercel preview deployments (pull requests), only on the live site. */}
+        {process.env.VERCEL_ENV === "preview" ? null : (
+          <Analytics
+            clarityId={process.env.NEXT_PUBLIC_CLARITY_ID || meta.clarityId}
+            gaId={process.env.NEXT_PUBLIC_GA_ID || meta.gaId}
+          />
+        )}
       </body>
     </html>
   );

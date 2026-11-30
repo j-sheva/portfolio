@@ -12,6 +12,11 @@
   --accent-ink: var(--ink);
   --text-secondary: #3f3b35;
   --inverse-muted: #cfc8ba;
+  /* Dark panels on case pages (learnings, highlighted tiles). */
+  --panel: #1c1a17;
+  --panel-text: #f5f2ea;
+  --panel-muted: #cfc8ba;
+  --dash: #c9c1b1;
   /* Stat stickies: a light tint of the accent. */
   --sticky-bg: var(--tint);
 }
@@ -28,6 +33,10 @@
   --accent-ink: var(--accent);
   --text-secondary: #cfd1d6;
   --inverse-muted: #5b564d;
+  --panel: #26282e;
+  --panel-text: #ececee;
+  --panel-muted: #a3a5ad;
+  --dash: #4a4d55;
   --sticky-bg: var(--tint-dark);
 }
 

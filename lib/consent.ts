@@ -75,6 +75,7 @@ function clearGoogleCookies(): void {
 /** Runs before gtag.js loads: consent defaults first, then the GA4 config. */
 export function googleBootScript(measurementId: string): string {
   return `(function(){
+if(navigator.webdriver)return;
 window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments);};
 var g="denied";try{var s=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)})||"null");if(s&&s.choice==="accepted"&&Date.now()-s.at<${MAX_AGE_MS})g="granted";}catch(e){}
 gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:g});
@@ -84,12 +85,16 @@ document.head.appendChild(t);
 })();`;
 }
 
+// Both boot scripts stop when navigator.webdriver is set: Vercel's screenshot bot and other
+// automated browsers open every deployment and would show up as visits.
+
 /**
  * Runs before Clarity's tag loads: creates the call queue and queues the stored choice,
  * so the first thing Clarity sees is "denied" unless the visitor accepted earlier.
  */
 export function clarityBootScript(projectId: string): string {
   return `(function(c,l,a,r,i,t,y){
+if(navigator.webdriver)return;
 c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
 var g="denied";try{var s=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)})||"null");if(s&&s.choice==="accepted"&&Date.now()-s.at<${MAX_AGE_MS})g="granted";}catch(e){}
 c[a]("consentv2",{ad_Storage:"denied",analytics_Storage:g});

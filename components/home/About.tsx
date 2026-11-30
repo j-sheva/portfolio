@@ -19,7 +19,6 @@ export default function About() {
             className={styles.portrait}
           />
         </div>
-        <figcaption className={styles.caption}>{about.portraitCaption}</figcaption>
       </figure>
       <div className={styles.text}>
         <h2 id="about-title" className={styles.title}>

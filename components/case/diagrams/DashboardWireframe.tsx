@@ -24,8 +24,8 @@ export default function DashboardWireframe({ beta }: { beta: string }) {
       </div>
       <div className={styles.wireCard}>
         <svg viewBox="0 0 400 90" className={styles.chart}>
-          <path d="M0 70 C 50 60, 80 40, 130 46 S 220 20, 270 34 S 350 30, 400 18" fill="none" stroke="#FF8A65" strokeWidth="3" />
-          <path d="M0 80 H400" stroke="#EFEBE1" strokeWidth="2" />
+          <path d="M0 70 C 50 60, 80 40, 130 46 S 220 20, 270 34 S 350 30, 400 18" fill="none" style={{ stroke: "var(--accent)" }} strokeWidth="3" />
+          <path d="M0 80 H400" style={{ stroke: "var(--raised)" }} strokeWidth="2" />
         </svg>
       </div>
       <div className={styles.insights}>
