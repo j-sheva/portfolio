@@ -140,16 +140,16 @@
   "statsLabel": "Results",
   "stats": [
     {
-      "source": "Evadav",
-      "value": "+25%",
-      "label": "engagement from a tournament feature",
-      "tag": "sticky / engagement"
+      "source": "Highwatch AI",
+      "value": "87",
+      "label": "screens and states across 3 product phases",
+      "tag": "sticky / scope"
     },
     {
-      "source": "Evadav",
-      "value": "+18%",
-      "label": "purchase conversion on a new paywall, A/B tested",
-      "tag": "sticky / conversion"
+      "source": "Care for Kids",
+      "value": "70+ → 1",
+      "label": "requests from three teams turned into one roadmap",
+      "tag": "sticky / roadmap"
     },
     {
       "source": "Qualoo",
@@ -158,10 +158,10 @@
       "tag": "sticky / completion"
     },
     {
-      "source": "Care for Kids",
-      "value": "70+ → 1",
-      "label": "requests from three teams turned into one roadmap",
-      "tag": "sticky / roadmap"
+      "source": "Cobalt",
+      "value": "−15%",
+      "label": "drop-off after a product page redesign for a major client",
+      "tag": "sticky / drop-off"
     }
   ],
   "work": {
@@ -169,23 +169,6 @@
     "hoverSticker": "View case study",
     "sortedFor": "sorted for",
     "covers": {
-      "nda": {
-        "badge": "under NDA · results only",
-        "metrics": [
-          {
-            "value": "+25%",
-            "label": "engagement"
-          },
-          {
-            "value": "−20%",
-            "label": "drop-off"
-          },
-          {
-            "value": "+18%",
-            "label": "conversion"
-          }
-        ]
-      },
       "seo": {
         "source": "source",
         "checks": [
@@ -198,27 +181,27 @@
     "order": {
       "recruiter": [
         "roadmap-to-design-system",
-        "evadav",
+        "highwatch-ai",
         "collectors-hub",
         "ai-search-website",
         "qualoo",
         "aetlas"
       ],
       "founder": [
+        "highwatch-ai",
         "roadmap-to-design-system",
         "ai-search-website",
-        "evadav",
         "aetlas",
         "collectors-hub",
         "qualoo"
       ],
       "engineer": [
+        "highwatch-ai",
         "collectors-hub",
         "roadmap-to-design-system",
         "aetlas",
         "qualoo",
-        "ai-search-website",
-        "evadav"
+        "ai-search-website"
       ]
     },
     "cards": {
@@ -233,15 +216,16 @@
           "AI-assisted"
         ]
       },
-      "evadav": {
-        "kind": "mobile / evadav",
-        "cover": "art:nda",
-        "title": "Evadav apps",
-        "desc": "Many iOS and Android apps, from VPNs to trackers and calorie calculators. The screens are under NDA, the results are not.",
+      "highwatch-ai": {
+        "kind": "b2b / ai insurance",
+        "cover": "/images/hw-cover.webp",
+        "coverAlt": "Highwatch AI submission review: fields the AI extracted, each with a confidence score and the source document beside it",
+        "title": "Highwatch AI",
+        "desc": "An AI platform for insurance underwriting and claims. I designed how people check, accept or override what the AI decides, across three product phases.",
         "facts": [
-          "iOS & Android",
-          "A/B tests",
-          "Design system"
+          "AI decisions",
+          "Roles & permissions",
+          "Edge states"
         ]
       },
       "collectors-hub": {
@@ -302,8 +286,8 @@
       "I design web and mobile products for complex domains: B2B SaaS, marketplaces, Web3 platforms and AI tools. The focus is always the same: take something technically dense and make it feel obvious to the person using it.",
       "Outside of work I customise clothes, and I've travelled to 36 countries. Both keep shaping how I think about people, behaviour and detail."
     ],
-    "portrait": "/images/portrait.webp",
-    "portraitAlt": "A blue ballpoint line drawing of Yuliia: long curly hair, a calm look and a small clover necklace",
+    "portrait": "/images/portrait-photo.webp",
+    "portraitAlt": "Black-and-white photo of Yuliia: dark curly hair, sunglasses pushed up, a leather jacket",
     "toolboxLabel": "toolbox",
     "toolbox": [
       {
@@ -431,12 +415,17 @@
     "items": [
       {
         "when": "2026",
-        "role": "Product Designer (Contract) — Care for Kids, Highwatch AI",
-        "text": "Roadmap and platform update for a B2B provider portal, SEO/GEO and analytics for the parent-facing website, data-heavy insurance SaaS workflows."
+        "role": "Product Designer (Contract) — Highwatch AI",
+        "text": "An enterprise AI platform for insurance underwriting and claims: submission intake, claims operations, governance dashboards and the marketing site."
       },
       {
-        "when": "2025 – 2026",
-        "role": "Product Designer — Cobalt Creative Agency",
+        "when": "2026",
+        "role": "Product Designer (Contract) — Care for Kids",
+        "text": "Roadmap and platform update for a B2B provider portal, plus SEO/GEO and analytics for the parent-facing website."
+      },
+      {
+        "when": "2025 – now",
+        "role": "Product Designer (Contract, part-time) — Cobalt Creative Agency",
         "text": "Product pages and flows for e-commerce brands, backed by CRO audits. A product page redesign cut drop-off by 15% for one of the largest clients."
       },
       {

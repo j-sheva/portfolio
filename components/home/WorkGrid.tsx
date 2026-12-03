@@ -5,7 +5,7 @@ import Link from "next/link";
 import { getHome, type CaseSlug } from "@/lib/content";
 import { track } from "@/lib/analytics";
 import { useHome } from "./HomeState";
-import { NdaCover, RoadmapCover, SeoCover } from "./CoverArt";
+import { RoadmapCover, SeoCover } from "./CoverArt";
 import styles from "./WorkGrid.module.css";
 
 const ROTATION = [-1.4, 1.1, -0.8, 1.6, -1.2, 0.9];
@@ -15,7 +15,6 @@ const CHIP_COLORS = ["#FFE3D8", "#DCEBFF", "#E3F4E8", "#FFF1C2"];
 const ART_COVERS: Record<string, () => React.ReactElement> = {
   "art:roadmap": RoadmapCover,
   "art:seo": SeoCover,
-  "art:nda": NdaCover,
 };
 
 function Cover({ cover, alt }: { cover: string; alt?: string }) {

@@ -9,13 +9,13 @@ export default function About() {
     <section id="about" aria-labelledby="about-title" className={styles.section}>
       <figure className={styles.figure}>
         <span aria-hidden="true" className={styles.tape} />
-        <div className={styles.paper}>
+        <div className={styles.polaroid}>
           <Image
             src={about.portrait}
             alt={about.portraitAlt}
-            width={560}
-            height={736}
-            sizes="242px"
+            width={640}
+            height={715}
+            sizes="288px"
             className={styles.portrait}
           />
         </div>
