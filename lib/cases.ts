@@ -49,7 +49,7 @@ export type Section =
       system: { eyebrow: string; title: string; text: string; samplesLabel: string; samples: { button: string; theme: string }[] };
     }
   | { type: "system"; eyebrow: string; title: string; intro: string; diagram: TokenLayers; figure: FigureData; slots?: SlotGroup[]; callout: { badge: string; title: string; text: string } }
-  | { type: "dashboard"; eyebrow: string; title: string; text: string; list: string[]; diagram: { beta: string }; figure: FigureData; slots?: SlotGroup[] }
+  | { type: "dashboard"; eyebrow: string; title: string; text: string; list: string[]; diagram?: { beta: string }; figure: FigureData; slots?: SlotGroup[] }
   | { type: "audit"; eyebrow: string; title: string; intro: string; columns: string[]; rows: { element: string; found: string; recommendation: string }[]; slots?: SlotGroup[] }
   | { type: "landing"; eyebrow: string; title: string; feature: { title: string; text: string }; diagram: CalculatorText; figure: FigureData; slots?: SlotGroup[]; card: { title: string; text: string }; quote: { text: string; by: string }; cardSlots?: SlotGroup[] }
   | { type: "flow"; eyebrow: string; title: string; intro: string; steps: Card[]; slots?: SlotGroup[] }

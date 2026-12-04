@@ -25,14 +25,14 @@ meta:
 hero:
   kind: "image"
   image: "/images/hw-hero.webp"
-  alt: "Highwatch AI submission details, Decision tab: the AI recommendation, evidence items and the decision panel"
+  alt: "Highwatch AI overview: pending reviews, processing time, AI accuracy and override rate, with the assistant panel open"
   width: 2304
-  height: 1440
+  height: 1279
   note:
     name: "Yuliia"
-    text: "the evidence sits next to the call"
-    left: "56%"
-    top: "34%"
+    text: "what needs a person comes first"
+    left: "36.5%"
+    top: "38.5%"
 evidence:
   intro: "There is no usage data yet, so here is what I delivered and how I would check that it works."
   minTile: 260
@@ -137,43 +137,19 @@ sections:
       - label: "Step 4"
         title: "Decision"
         text: "No evidence items, a conflicting save, override for admins only."
-    slots:
-      - minWidth: 300
-        figures:
-          - image: "/images/hw-state-parse.webp"
-            alt: "Parse failed state with a retry action"
-            width: 1520
-            height: 950
-            caption: "Parsing failed: retry without starting over."
-          - image: "/images/hw-state-empty.webp"
-            alt: "Review step with no fields extracted"
-            width: 1520
-            height: 950
-            caption: "No fields extracted: enter them by hand or upload again."
-          - image: "/images/hw-state-missing.webp"
-            alt: "Upload missing files step listing the documents still needed"
-            width: 1520
-            height: 950
-            caption: "Missing documents: the list of what’s still needed."
-  - type: "decisionCards"
+  - type: "dashboard"
     eyebrow: "part 4 · only what’s documented"
     title: "Nothing the product can’t back up"
+    text: "A trust product loses people the moment it shows something it can’t do. So anything the real product couldn’t back up came out:"
+    list:
+      - "No “Add” button in the pipeline columns: new work has one entry point, New Submission"
+      - "Fraud scores only from the scoring API, each with its source, and no vague “Continue” button"
     figure:
       image: "/images/hw-pipeline.webp"
       alt: "Workflow pipeline board with five status columns and no Add button"
-      width: 2304
-      height: 1296
+      width: 1440
+      height: 820
       caption: "The pipeline shows the five real statuses and has no “Add” button."
-    cards:
-      - label: "Pipeline"
-        title: "No “Add” in a column"
-        text: "The board is a status overview. Adding a card to a column would mean a submission can start in any status, so new work has one entry point: New Submission."
-      - label: "Fraud workspace"
-        title: "Real scores, with their source"
-        text: "Fraud, severity, leakage and complexity come straight from the scoring API, and each score says where it’s from. I removed “Continue”: Investigate for open cases and View for closed ones were enough."
-      - label: "Marketing site"
-        title: "No unconfirmed claims"
-        text: "SOC 2 and GDPR badges came off the site until the company confirms them. A trust product can’t start with a claim it can’t prove."
   - type: "tools"
     eyebrow: "process · ai"
     title: "How I worked, with and without AI"
@@ -196,10 +172,10 @@ sections:
     intro: "I also designed the marketing site: five pages for desktop and mobile, from the home page to pricing. It’s live."
     figure:
       image: "/images/hw-site.webp"
-      alt: "Highwatch AI home page on desktop and mobile"
+      alt: "Highwatch AI home page: “One intelligence layer. Built for every regulated industry.” above a product preview"
       width: 2304
-      height: 1296
-      caption: "Home page, desktop and mobile."
+      height: 1384
+      caption: "Home page."
 learnings:
   - "In AI products, the main design job is making the AI’s work checkable: how sure it is, where the data came from and a clear way to disagree."
   - "Writing every decision down as problem → decision → why kept a part-time project consistent across three phases."
