@@ -4,7 +4,6 @@ import { getCaseUi } from "@/lib/cases";
 import Figure, { CaseImage } from "./Figure";
 import RoadmapBoard from "./diagrams/RoadmapBoard";
 import AiAnswer from "./diagrams/AiAnswer";
-import Phones from "./diagrams/Phones";
 import styles from "./case.module.css";
 
 function HeroVisual({ hero }: { hero: CaseData["hero"] }) {
@@ -42,13 +41,6 @@ function HeroVisual({ hero }: { hero: CaseData["hero"] }) {
           className={hero.figure.image ? styles.heroImage : styles.heroDiagram}
           diagram={<AiAnswer text={hero.text} />}
         />
-      );
-    case "phones":
-      return (
-        <>
-          <Phones text={hero.text} />
-          <p className={styles.phonesNote}>{hero.note}</p>
-        </>
       );
   }
 }

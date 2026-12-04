@@ -1,0 +1,183 @@
+---
+# Edit any text between the quotes. Keep the quotes, dashes and indentation as they are.
+seo:
+  title: "Highwatch AI: designing trust into AI decisions — Yuliia Shevchenko"
+  description: "I designed an enterprise AI platform for insurance underwriting and claims: how people check what the AI extracted, decide with the evidence in view and overrule it on the record."
+nextLabel: "Highwatch AI: designing trust into AI decisions"
+breadcrumb: "Highwatch AI"
+pill: "Enterprise AI · Insurance"
+title: "Designing trust into AI decisions"
+summary: "Highwatch AI reads insurance documents, scores the risk and suggests a decision. A person still signs off. I designed how underwriters, claims teams and managers check that work, act on it and stay accountable for the final call."
+metaWidth: 88
+meta:
+  - label: "Role"
+    value: "Product Designer (Contract)"
+  - label: "Scope"
+    value: "Platform in 3 phases, components, marketing site"
+  - label: "Platform"
+    value: "Web"
+  - label: "Users"
+    value: "Underwriters, claims adjusters, managers, admins, auditors"
+  - label: "Delivery"
+    value: "Phase 1 built, marketing site live"
+  - label: "Year"
+    value: "2026"
+hero:
+  kind: "image"
+  image: "/images/hw-hero.webp"
+  alt: "Highwatch AI overview: pending reviews, processing time, AI accuracy and override rate, with the assistant panel open"
+  width: 2304
+  height: 1279
+  note:
+    name: "Yuliia"
+    text: "what needs a person comes first"
+    left: "36.5%"
+    top: "38.5%"
+evidence:
+  intro: "There is no usage data yet, so here is what I delivered and how I would check that it works."
+  minTile: 260
+  tiles:
+    - type: "Shipped"
+      size: "md"
+      value: "Built, and the site is live"
+      label: "The development team has built Phase 1, submission intake from upload to decision. The marketing site I designed is live. Phases 2 and 3 went to development after it."
+    - type: "Counted"
+      size: "md"
+      value: "87 screens and states"
+      label: "Across submission intake, claims operations and governance. Empty, error and no-permission states are designed, not left for the developer to guess."
+    - type: "Built"
+      dark: true
+      size: "md"
+      value: "Nothing the API can’t return"
+      label: "Every field, score and status on screen exists in a real API response. When the docs didn’t cover something, it went on the question list for the CEO, not into the design."
+  planned:
+    title: "How I would measure it"
+    columns: ["Metric", "Event to track", "What it tests"]
+    rows:
+      - ["Submission → decision time", "submission_created → decision_saved", "Decisions 1–2: does evidence beside the decision make it faster?"]
+      - ["Fields approved without edits", "field_approved vs field_edited", "Decision 1: do confidence scores point people to the fields worth checking?"]
+      - ["Overrides and their reasons", "decision_overridden + reason", "Decision 3: where do underwriters disagree with the AI, and why?"]
+      - ["Overdue tasks per person", "task_overdue", "Part 2: does a task list that closes itself stay accurate?"]
+sections:
+  - type: "notes"
+    eyebrow: "context"
+    title: "What made it hard"
+    intro: "Highwatch AI is an enterprise platform for insurance underwriting and claims. It reads the documents in a submission, extracts the data, scores risk and fraud and suggests a decision. The interface had to make all of that easy to check, because a person is accountable for every outcome."
+    minWidth: 240
+    signed: true
+    notes:
+      - title: "The AI suggests, a person answers for it"
+      - title: "Five roles with different rights"
+      - title: "A real API that can fail at upload and parsing"
+      - title: "Two role lists in the docs that didn’t match"
+    goal:
+      label: "Goal:"
+      text: "an interface where people see what the AI did and why, act on it within their role and leave a clear audit trail."
+  - type: "decisions"
+    eyebrow: "part 1 · trust in ai"
+    title: "Make the AI easy to check"
+    rows:
+      - label: "Decision 1"
+        title: "Show how sure the AI is, field by field"
+        text: "After parsing, every extracted field shows a confidence score. Low-confidence fields are flagged, and “Why flagged?” explains the reason. The source document stays open beside the fields, so the underwriter checks a value against the original and approves fields one by one."
+        image: "/images/hw-review.webp"
+        alt: "Review step of a new submission: extracted fields with confidence scores and the source document preview"
+        width: 1520
+        height: 914
+        caption: "The review step: a confidence score on every extracted field, with the source document beside them."
+      - label: "Decision 2"
+        title: "Put the evidence where the decision is made"
+        text: "The plan had a separate Evidence Explorer screen. Talking to underwriters showed they check evidence at the moment they decide, not as a task of its own, and a separate screen meant leaving the decision and coming back. So the evidence moved into the Decision tab, beside the AI’s recommendation. For the same reason, extraction review became a step of the submission flow instead of its own screen."
+        image: "/images/hw-decision.webp"
+        alt: "Decision tab of a submission: evidence items with source, confidence and related rules, next to the decision status and model information"
+        width: 1520
+        height: 914
+        caption: "The Decision tab: evidence items with their source, confidence and rules, next to the decision status."
+      - label: "Decision 3"
+        title: "Let people overrule the AI, but never silently"
+        text: "Only an admin can override a decision, and the override needs a written reason that goes into the audit trail. Override first sat under Pending Actions, as if it needed someone’s approval. Nobody sits above an admin, so I made it a direct action in the decision panel."
+        image: "/images/hw-override.webp"
+        alt: "Override modal with a required reason field over the Decision tab"
+        width: 1520
+        height: 914
+        caption: "An override can’t be saved without a reason."
+  - type: "decisionCards"
+    eyebrow: "part 2 · roles"
+    title: "Each role sees only what it can do"
+    figure:
+      image: "/images/hw-tasks.webp"
+      alt: "Underwriter view with the My tasks panel grouped into overdue, due today and upcoming, next to the admin view with Team tasks and Pending actions tabs"
+      width: 2304
+      height: 1038
+      caption: "Tasks for an underwriter (left) and for an admin (right)."
+    cards:
+      - label: "One slot, two actions"
+        title: "Escalate or reassign, never both"
+        text: "Underwriters escalate a case up; managers reassign it within their team. Both live in the same place and the label changes by role, so nobody sees a button they can’t use."
+      - label: "Tasks that close themselves"
+        title: "No checkbox to tick"
+        text: "A task disappears when the real action happens: a status changes, a document arrives, a decision is saved. A checkbox could mark work done when nothing happened, and the audit trail would lie."
+      - label: "Lists that fit the role"
+        title: "One list or two tabs"
+        text: "Underwriters get one list: overdue, due today, upcoming. Admins get Team tasks and Pending actions, because that data really is different. Moving several cases takes one screen, and the button says exactly what will happen: “Reassign 2 cases to Alex Reed”."
+  - type: "flow"
+    eyebrow: "part 3 · every state"
+    title: "Design for the API that fails"
+    intro: "When the team ran the whole flow against the real API, it broke at upload with a 504 and at parsing with a 400. So every step of submission intake got its failure states, each with a way forward."
+    steps:
+      - label: "Step 1"
+        title: "Upload"
+        text: "Uploading, failed, 1 of N failed, file too large, server errors."
+      - label: "Step 2"
+        title: "Parse"
+        text: "Processing, parsed, failed with a retry."
+      - label: "Step 3"
+        title: "Review"
+        text: "Low-confidence fields, no fields extracted, missing documents."
+      - label: "Step 4"
+        title: "Decision"
+        text: "No evidence items, a conflicting save, override for admins only."
+  - type: "dashboard"
+    eyebrow: "part 4 · only what’s documented"
+    title: "Nothing the product can’t back up"
+    text: "A trust product loses people the moment it shows something it can’t do. So anything the real product couldn’t back up came out:"
+    list:
+      - "No “Add” button in the pipeline columns: new work has one entry point, New Submission"
+      - "Fraud scores only from the scoring API, each with its source, and no vague “Continue” button"
+    figure:
+      image: "/images/hw-pipeline.webp"
+      alt: "Workflow pipeline board with five status columns and no Add button"
+      width: 1440
+      height: 914
+      caption: "The pipeline shows the five real statuses and has no “Add” button."
+  - type: "tools"
+    eyebrow: "process · ai"
+    title: "How I worked, with and without AI"
+    cards:
+      - label: "brief first"
+        title: "I decide, Claude checks"
+        text: "Before asking Claude for anything, I wrote a short brief: who it’s for, the problem, my approach and why. Claude reviewed the logic; the decisions stayed mine."
+      - label: "figma mcp"
+        title: "From brief to Figma"
+        text: "Through Figma MCP, Claude worked directly in the file, so options were real frames I could compare and redesign, not descriptions to redraw."
+      - label: "decision log"
+        title: "Problem → decision → why"
+        text: "Every decision went into one living flow and permissions reference, so the CEO and developers worked from the same rules."
+      - label: "open questions"
+        title: "Ask, don’t invent"
+        text: "Anything the docs didn’t cover went on a list for the CEO, batched before each review, instead of becoming a guess in the design."
+  - type: "figure"
+    eyebrow: "marketing site"
+    title: "The site that sells it"
+    intro: "I also designed the marketing site: five pages for desktop and mobile, from the home page to pricing. It’s live."
+    figure:
+      image: "/images/hw-site.webp"
+      alt: "Highwatch AI home page: “One intelligence layer. Built for every regulated industry.” above a product preview"
+      width: 2304
+      height: 1384
+      caption: "Home page."
+learnings:
+  - "In AI products, the main design job is making the AI’s work checkable: how sure it is, where the data came from and a clear way to disagree."
+  - "Writing every decision down as problem → decision → why kept a part-time project consistent across three phases."
+  - "Next, I would add the tracking above and watch where underwriters override the AI: that’s where both the product and the model have the most to learn."
+---

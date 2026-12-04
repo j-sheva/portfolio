@@ -49,21 +49,3 @@ export function SeoCover() {
     </div>
   );
 }
-
-/** Drawn cover: results only, for work under NDA. */
-export function NdaCover() {
-  const { nda } = getHome().work.covers;
-  return (
-    <div className={`${styles.cover} ${styles.nda}`}>
-      <span className={styles.badge}>{nda.badge}</span>
-      <div className={styles.metrics}>
-        {nda.metrics.map((metric) => (
-          <span key={metric.label} className={styles.metric}>
-            <span className={styles.metricValue}>{metric.value}</span>
-            <span className={styles.metricLabel}>{metric.label}</span>
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}

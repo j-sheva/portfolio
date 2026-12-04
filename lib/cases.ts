@@ -6,7 +6,7 @@ import ui from "@/content/cases/ui.json";
 // Order of the "Next case" loop; the last case links back to the first.
 export const CASE_ORDER = [
   "roadmap-to-design-system",
-  "evadav",
+  "highwatch-ai",
   "collectors-hub",
   "ai-search-website",
   "qualoo",
@@ -49,7 +49,7 @@ export type Section =
       system: { eyebrow: string; title: string; text: string; samplesLabel: string; samples: { button: string; theme: string }[] };
     }
   | { type: "system"; eyebrow: string; title: string; intro: string; diagram: TokenLayers; figure: FigureData; slots?: SlotGroup[]; callout: { badge: string; title: string; text: string } }
-  | { type: "dashboard"; eyebrow: string; title: string; text: string; list: string[]; diagram: { beta: string }; figure: FigureData; slots?: SlotGroup[] }
+  | { type: "dashboard"; eyebrow: string; title: string; text: string; list: string[]; diagram?: { beta: string }; figure: FigureData; slots?: SlotGroup[] }
   | { type: "audit"; eyebrow: string; title: string; intro: string; columns: string[]; rows: { element: string; found: string; recommendation: string }[]; slots?: SlotGroup[] }
   | { type: "landing"; eyebrow: string; title: string; feature: { title: string; text: string }; diagram: CalculatorText; figure: FigureData; slots?: SlotGroup[]; card: { title: string; text: string }; quote: { text: string; by: string }; cardSlots?: SlotGroup[] }
   | { type: "flow"; eyebrow: string; title: string; intro: string; steps: Card[]; slots?: SlotGroup[] }
@@ -83,17 +83,10 @@ export type AiAnswerText = {
   rows: { label: string; tag: string; added?: boolean }[];
 };
 
-export type PhonesText = {
-  leaderboard: { title: string; cta: string };
-  onboarding: { title: string; options: string[]; cta: string };
-  paywall: { title: string; badge: string; cta: string };
-};
-
 export type CaseHero =
   | ({ kind: "image"; note?: { name: string; text: string; left: string; top: string } } & FigureData)
   | { kind: "roadmap-board"; text: RoadmapBoardText; figure: FigureData }
-  | { kind: "ai-answer"; text: AiAnswerText; figure: FigureData }
-  | { kind: "phones"; text: PhonesText; note: string };
+  | { kind: "ai-answer"; text: AiAnswerText; figure: FigureData };
 
 export type CaseData = {
   slug: CaseSlugName;

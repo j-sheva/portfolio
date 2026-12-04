@@ -158,7 +158,11 @@ function CaseSection({ section, id }: { section: Section; id: string }) {
               </ul>
             </div>
             <div className={styles.splitFigure}>
-              <Figure figure={section.figure} caption="mono" diagram={<DashboardWireframe beta={section.diagram.beta} />} />
+              <Figure
+                figure={section.figure}
+                caption="mono"
+                diagram={section.diagram ? <DashboardWireframe beta={section.diagram.beta} /> : undefined}
+              />
               <Slots groups={section.slots} />
             </div>
           </div>
