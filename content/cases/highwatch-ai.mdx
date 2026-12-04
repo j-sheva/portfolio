@@ -81,34 +81,34 @@ sections:
         title: "Show how sure the AI is, field by field"
         text: "After parsing, every extracted field shows a confidence score. Low-confidence fields are flagged, and “Why flagged?” explains the reason. The source document stays open beside the fields, so the underwriter checks a value against the original and approves fields one by one."
         image: "/images/hw-review.webp"
-        alt: "Review step of a new submission: extracted fields with confidence scores, a flagged field and the source document preview"
+        alt: "Review step of a new submission: extracted fields with confidence scores and the source document preview"
         width: 1520
-        height: 950
-        caption: "The review step: confidence per field, “Why flagged?” and the source document side by side."
+        height: 914
+        caption: "The review step: a confidence score on every extracted field, with the source document beside them."
       - label: "Decision 2"
         title: "Put the evidence where the decision is made"
         text: "The plan had a separate Evidence Explorer screen. Talking to underwriters showed they check evidence at the moment they decide, not as a task of its own, and a separate screen meant leaving the decision and coming back. So the evidence moved into the Decision tab, beside the AI’s recommendation. For the same reason, extraction review became a step of the submission flow instead of its own screen."
         image: "/images/hw-decision.webp"
-        alt: "Decision tab of a submission: AI recommendation with confidence, evidence items and decision history"
+        alt: "Decision tab of a submission: evidence items with source, confidence and related rules, next to the decision status and model information"
         width: 1520
-        height: 950
-        caption: "The Decision tab: recommendation, evidence items and history on one screen."
+        height: 914
+        caption: "The Decision tab: evidence items with their source, confidence and rules, next to the decision status."
       - label: "Decision 3"
         title: "Let people overrule the AI, but never silently"
         text: "Only an admin can override a decision, and the override needs a written reason that goes into the audit trail. Override first sat under Pending Actions, as if it needed someone’s approval. Nobody sits above an admin, so I made it a direct action in the decision panel."
         image: "/images/hw-override.webp"
         alt: "Override modal with a required reason field over the Decision tab"
         width: 1520
-        height: 950
+        height: 914
         caption: "An override can’t be saved without a reason."
   - type: "decisionCards"
     eyebrow: "part 2 · roles"
     title: "Each role sees only what it can do"
     figure:
       image: "/images/hw-tasks.webp"
-      alt: "Tasks panel for an underwriter, one list grouped by due date, next to the admin version with two tabs"
+      alt: "Underwriter view with the My tasks panel grouped into overdue, due today and upcoming, next to the admin view with Team tasks and Pending actions tabs"
       width: 2304
-      height: 1296
+      height: 1038
       caption: "Tasks for an underwriter (left) and for an admin (right)."
     cards:
       - label: "One slot, two actions"
@@ -148,7 +148,7 @@ sections:
       image: "/images/hw-pipeline.webp"
       alt: "Workflow pipeline board with five status columns and no Add button"
       width: 1440
-      height: 820
+      height: 914
       caption: "The pipeline shows the five real statuses and has no “Add” button."
   - type: "tools"
     eyebrow: "process · ai"
