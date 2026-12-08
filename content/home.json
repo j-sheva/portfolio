@@ -180,12 +180,12 @@
     },
     "order": {
       "recruiter": [
-        "roadmap-to-design-system",
         "highwatch-ai",
-        "collectors-hub",
         "ai-search-website",
+        "aetlas",
+        "roadmap-to-design-system",
         "qualoo",
-        "aetlas"
+        "collectors-hub"
       ],
       "founder": [
         "highwatch-ai",

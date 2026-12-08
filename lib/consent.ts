@@ -76,6 +76,7 @@ function clearGoogleCookies(): void {
 export function googleBootScript(measurementId: string): string {
   return `(function(){
 if(navigator.webdriver)return;
+try{var q=new URLSearchParams(location.search).get("me");if(q==="1")localStorage.setItem("ys-me","1");if(q==="0")localStorage.removeItem("ys-me");if(localStorage.getItem("ys-me")==="1")return;}catch(e){}
 window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments);};
 var g="denied";try{var s=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)})||"null");if(s&&s.choice==="accepted"&&Date.now()-s.at<${MAX_AGE_MS})g="granted";}catch(e){}
 gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:g});
@@ -87,6 +88,8 @@ document.head.appendChild(t);
 
 // Both boot scripts stop when navigator.webdriver is set: Vercel's screenshot bot and other
 // automated browsers open every deployment and would show up as visits.
+// They also stop for the site owner: opening any page with ?me=1 once marks this browser
+// (localStorage "ys-me"), and analytics never load in it again; ?me=0 removes the mark.
 
 /**
  * Runs before Clarity's tag loads: creates the call queue and queues the stored choice,
@@ -95,6 +98,7 @@ document.head.appendChild(t);
 export function clarityBootScript(projectId: string): string {
   return `(function(c,l,a,r,i,t,y){
 if(navigator.webdriver)return;
+try{var q=new URLSearchParams(location.search).get("me");if(q==="1")localStorage.setItem("ys-me","1");if(q==="0")localStorage.removeItem("ys-me");if(localStorage.getItem("ys-me")==="1")return;}catch(e){}
 c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
 var g="denied";try{var s=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)})||"null");if(s&&s.choice==="accepted"&&Date.now()-s.at<${MAX_AGE_MS})g="granted";}catch(e){}
 c[a]("consentv2",{ad_Storage:"denied",analytics_Storage:g});
