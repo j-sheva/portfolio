@@ -74,3 +74,95 @@
   font-weight: 600;
   text-decoration: none;
 }
+
+/* Burger: hidden on desktop. */
+.burger {
+  display: none;
+}
+
+/* Mobile: role under the name, links behind a burger menu. */
+@media (max-width: 760px) {
+  .header {
+    flex-wrap: nowrap;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .brand {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .burger {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0 11px;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .burger span {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .bar[data-open] .burger span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .bar[data-open] .burger span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .bar[data-open] .burger span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 8px var(--gutter) 20px;
+    background: var(--bg);
+    border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  }
+
+  .bar[data-open] .nav {
+    display: flex;
+  }
+
+  .bar[data-open] {
+    background: var(--bg);
+  }
+
+  .link {
+    padding-left: 0;
+    font-size: 17px;
+  }
+
+  .email {
+    justify-content: center;
+    margin-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burger span {
+    transition: none;
+  }
+}
