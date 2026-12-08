@@ -78,7 +78,7 @@ Sections in order: header → hero (copy + Inspector) → results strip → Sele
 
 **Changelog:** v6 → v1 rows (version tag, years, role, one line). v6 tag uses the accent.
 
-**Contact + footer** (from design B): big heading "Let's ship something *clear*." with accent highlight, line "Open to full-time remote product design roles.", buttons (email in accent, Download CV, LinkedIn, Behance), then a dark footer bar: green dot "Available" · "Barcelona · CET" · email · ©. Add a "Cookie settings" link in the footer bar (reopens the consent banner).
+**Contact + footer** (from design B): big heading "Let's ship something *clear*." with accent highlight, line "Open to full-time remote product design roles.", buttons (email in accent, Download CV, LinkedIn), then a dark footer bar: green dot "Available" · "Barcelona · CET" · email · ©. Add a "Cookie settings" link in the footer bar (reopens the consent banner).
 
 ## 5. Case pages (`/work/<slug>`)
 
@@ -117,7 +117,7 @@ Visitors are mostly in the EU, so nothing that sets cookies runs before consent.
 - **Vercel Web Analytics** (`@vercel/analytics`): cookieless page views, always on.
 - IDs come from env vars only: `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_CLARITY_ID`. If a var is missing, skip that script silently.
 - **Events** (send to GA4 and as Clarity custom events, only after consent):
-  `view_as_select {audience}`, `accent_change {accent}`, `mode_change {mode}`, `grid_toggle {on}`, `sticker_drag {id}`, `board_reset`, `case_open {slug, source: card|next}`, `cv_download {location}`, `email_click {location}`, `linkedin_click`, `behance_click`, `case_scroll_depth {slug, percent: 25|50|75|100}`, `cookie_consent {choice}`.
+  `view_as_select {audience}`, `accent_change {accent}`, `mode_change {mode}`, `grid_toggle {on}`, `sticker_drag {id}`, `board_reset`, `case_open {slug, source: card|next}`, `cv_download {location}`, `email_click {location}`, `linkedin_click`, `case_scroll_depth {slug, percent: 25|50|75|100}`, `cookie_consent {choice}`.
 - `/privacy`: a short plain-English page: what is collected, which tools, how to change the choice. Copy in `content/privacy.md`.
 
 ## 8. SEO, accessibility, quality

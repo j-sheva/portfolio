@@ -6,7 +6,6 @@
     "role": "product designer",
     "email": "work.uliia@gmail.com",
     "linkedin": "https://www.linkedin.com/in/uliia-shevchenko/",
-    "behance": "https://www.behance.net/yuliiashevche4",
     "cv": "/cv/Yuliia_Shevchenko_Product_Designer_CV.pdf",
     "location": "Barcelona · CET",
     "status": "Open to full-time roles",
@@ -466,12 +465,10 @@
       "keys": {
         "email": "--email:",
         "linkedin": "--linkedin:",
-        "behance": "--behance:",
         "cv": "--cv:",
         "status": "--status:"
       },
       "linkedinText": "in/uliia-shevchenko",
-      "behanceText": "yuliiashevche4",
       "cvText": "yuliia-shevchenko-cv.pdf",
       "status": "open to full-time remote roles",
       "copy": "copy",
