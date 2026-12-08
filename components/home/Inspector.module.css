@@ -163,3 +163,15 @@
 .codeKey {
   color: var(--muted);
 }
+
+/* Mobile: only the "viewing as" tabs; accent, mode, grid and code stay desktop-only. */
+@media (max-width: 760px) {
+  .panel {
+    gap: 0;
+    padding: 14px;
+  }
+
+  .panel > :not(.audience) {
+    display: none;
+  }
+}

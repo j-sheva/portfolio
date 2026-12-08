@@ -16,7 +16,7 @@ export default function Inspector() {
         <p className={styles.subtitle}>{inspector.subtitle}</p>
       </div>
 
-      <div className={styles.control}>
+      <div className={`${styles.control} ${styles.audience}`}>
         <span className={styles.label}>{inspector.labels.audience}</span>
         <div role="group" aria-label={inspector.groupLabels.audience} className={styles.segmented3}>
           {AUDIENCES.map((id) => (
