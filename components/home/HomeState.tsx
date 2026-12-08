@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useLayoutEffect, useRef, useState } from "react";
 import { AUDIENCES, type Audience } from "@/lib/content";
 import { track } from "@/lib/analytics";
-import { ACCENTS, MODES, STORAGE_KEY, type Accent, type Mode } from "@/lib/theme";
+import { ACCENTS, MODES, STORAGE_KEY, type Accent, type Mode, DEFAULT_ACCENT, DEFAULT_MODE } from "@/lib/theme";
 import styles from "./HomeState.module.css";
 
 export type Point = { x: number; y: number };
@@ -62,8 +62,8 @@ const canDrag = () => typeof window !== "undefined" && !window.matchMedia("(poin
 /** Theme scope for the home page: owns Inspector state, the grid overlay and dragging. */
 export function HomeScope({ children }: { children: React.ReactNode }) {
   const [audience, setAudienceState] = useState<Audience>("recruiter");
-  const [accent, setAccentState] = useState<Accent>("coral");
-  const [mode, setModeState] = useState<Mode>("light");
+  const [accent, setAccentState] = useState<Accent>(DEFAULT_ACCENT);
+  const [mode, setModeState] = useState<Mode>(DEFAULT_MODE);
   const [grid, setGrid] = useState(false);
   const [positions, setPositions] = useState<Record<string, Point>>({});
   const [dragging, setDragging] = useState<string | null>(null);
@@ -73,12 +73,11 @@ export function HomeScope({ children }: { children: React.ReactNode }) {
   // Layout effect: applies the stored theme before paint, also after in-app navigation.
   useLayoutEffect(() => {
     const stored = readStored();
-    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     // Sync with what the boot script already applied to the DOM.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (stored.audience) setAudienceState(stored.audience);
     if (stored.accent) setAccentState(stored.accent);
-    setModeState(stored.mode ?? (systemDark ? "dark" : "light"));
+    setModeState(stored.mode ?? (DEFAULT_MODE));
   }, []);
 
   const setAudience = useCallback((value: Audience) => {
