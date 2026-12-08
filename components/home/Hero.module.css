@@ -193,3 +193,38 @@
     display: none;
   }
 }
+
+/* Copy versions stacked in one cell: height = the tallest version, so switching audience doesn't shift the page. */
+.stack {
+  display: grid;
+}
+
+.layer {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.layer:not([data-active]) {
+  visibility: hidden;
+}
+
+/* Mobile: only the "Viewing as" pill. */
+@media (max-width: 760px) {
+  .statusPill {
+    display: none;
+  }
+}
+
+/* Mobile: buttons stacked full width, so every audience's CTAs take the same height. */
+@media (max-width: 760px) {
+  .actions {
+    flex-direction: column;
+  }
+
+  .primary,
+  .secondary {
+    justify-content: center;
+  }
+}
