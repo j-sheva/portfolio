@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { getHome, resolveHref } from "@/lib/content";
+import { AUDIENCES, getHome, resolveHref } from "@/lib/content";
 import { FrameHighlight } from "./Highlight";
 import { useHome } from "./HomeState";
 import Inspector from "./Inspector";
@@ -44,16 +44,35 @@ export default function Hero() {
           <span className={styles.pill}>
             {inspector.viewingAsPill} <strong>{inspector.audiences[audience]}</strong>
           </span>
-          <span className={styles.pill}>
+          <span className={`${styles.pill} ${styles.statusPill}`}>
             <span aria-hidden="true" className={styles.statusDot} />
             {meta.status}
           </span>
         </div>
-        <h1 id="hero-title" className={styles.title}>
-          {copy.title} <FrameHighlight>{copy.highlight}</FrameHighlight>
-          {copy.after ? ` ${copy.after}` : null}
-        </h1>
-        <p className={styles.text}>{copy.text}</p>
+        {/* All three versions sit in one grid cell, so the block keeps the tallest one's height
+            and nothing below it jumps when the audience changes. Only the active one is visible. */}
+        <div className={styles.stack}>
+          {AUDIENCES.map((id) => {
+            const c = hero[id];
+            const active = id === audience;
+            const title = (
+              <>
+                {c.title} <FrameHighlight>{c.highlight}</FrameHighlight>
+                {c.after ? ` ${c.after}` : null}
+              </>
+            );
+            return (
+              <div key={id} className={styles.layer} data-active={active || undefined} aria-hidden={active ? undefined : true}>
+                {active ? (
+                  <h1 id="hero-title" className={styles.title}>{title}</h1>
+                ) : (
+                  <p className={styles.title}>{title}</p>
+                )}
+                <p className={styles.text}>{c.text}</p>
+              </div>
+            );
+          })}
+        </div>
         <div className={styles.actions}>
           <CtaLink href={copy.primary.href} className={styles.primary}>
             {copy.primary.label}
