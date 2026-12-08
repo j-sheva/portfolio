@@ -416,6 +416,11 @@
     "subtitle": "5+ years, newest first",
     "items": [
       {
+        "when": "2025",
+        "role": "Product Designer (Contract, part-time) — Cobalt Creative Agency",
+        "text": "Product pages and flows for e-commerce brands, backed by CRO audits. A product page redesign cut drop-off by 15% for one of the largest clients."
+      },
+      {
         "when": "2026",
         "role": "Product Designer (Contract) — Highwatch AI",
         "text": "An enterprise AI platform for insurance underwriting and claims: submission intake, claims operations, governance dashboards and the marketing site."
@@ -424,11 +429,6 @@
         "when": "2026",
         "role": "Product Designer (Contract) — Care for Kids",
         "text": "Roadmap and platform update for a B2B provider portal, plus SEO/GEO and analytics for the parent-facing website."
-      },
-      {
-        "when": "2025 – now",
-        "role": "Product Designer (Contract, part-time) — Cobalt Creative Agency",
-        "text": "Product pages and flows for e-commerce brands, backed by CRO audits. A product page redesign cut drop-off by 15% for one of the largest clients."
       },
       {
         "when": "2024 – 2025",
@@ -451,7 +451,7 @@
         "text": "Brand guidelines and internal websites."
       }
     ],
-    "latest": "latest"
+    "latest": "now"
   },
   "contact": {
     "titleBefore": "Let's ship something",
