@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useState } from "react";
-import { ACCENTS, MODES, STORAGE_KEY, type Accent, type Mode } from "@/lib/theme";
+import { ACCENTS, MODES, STORAGE_KEY, type Accent, type Mode, DEFAULT_ACCENT, DEFAULT_MODE } from "@/lib/theme";
 
 /**
  * Theme scope for case pages and other pages without the Inspector.
@@ -10,8 +10,8 @@ import { ACCENTS, MODES, STORAGE_KEY, type Accent, type Mode } from "@/lib/theme
  * where inline scripts don't run.
  */
 export default function ThemeScope({ children }: { children: React.ReactNode }) {
-  const [mode, setMode] = useState<Mode>("light");
-  const [accent, setAccent] = useState<Accent>("coral");
+  const [mode, setMode] = useState<Mode>(DEFAULT_MODE);
+  const [accent, setAccent] = useState<Accent>(DEFAULT_ACCENT);
 
   useLayoutEffect(() => {
     let stored: { mode?: Mode; accent?: Accent } = {};
@@ -20,9 +20,8 @@ export default function ThemeScope({ children }: { children: React.ReactNode }) 
     } catch {
       // Storage unavailable: fall back to the system setting.
     }
-    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMode(MODES.includes(stored.mode as Mode) ? (stored.mode as Mode) : systemDark ? "dark" : "light");
+    setMode(MODES.includes(stored.mode as Mode) ? (stored.mode as Mode) : DEFAULT_MODE);
     if (ACCENTS.includes(stored.accent as Accent)) setAccent(stored.accent as Accent);
   }, []);
 
