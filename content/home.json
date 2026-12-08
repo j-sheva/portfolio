@@ -191,19 +191,19 @@
       ],
       "founder": [
         "highwatch-ai",
+        "roadmap-to-design-system",
         "ai-search-website",
         "aetlas",
-        "roadmap-to-design-system",
-        "qualoo",
-        "collectors-hub"
+        "collectors-hub",
+        "qualoo"
       ],
       "engineer": [
         "highwatch-ai",
-        "ai-search-website",
-        "aetlas",
+        "collectors-hub",
         "roadmap-to-design-system",
+        "aetlas",
         "qualoo",
-        "collectors-hub"
+        "ai-search-website"
       ]
     },
     "cards": {
