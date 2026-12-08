@@ -14,7 +14,7 @@ export default function About() {
             src={about.portrait}
             alt={about.portraitAlt}
             width={640}
-            height={715}
+            height={800}
             sizes="288px"
             className={styles.portrait}
           />
