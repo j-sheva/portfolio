@@ -90,13 +90,6 @@ export default function Contact() {
               </a>
             </div>
             <div className={styles.row}>
-              <span className={styles.key}>{t.keys.behance}</span>
-              <a href={meta.behance} target="_blank" rel="noopener" className={styles.value} onClick={() => track("behance_click")}>
-                {t.behanceText}
-                <ArrowIcon />
-              </a>
-            </div>
-            <div className={styles.row}>
               <span className={styles.key}>{t.keys.cv}</span>
               <a href={meta.cv} download className={styles.value} onClick={() => track("cv_download", { location: "contact" })}>
                 {t.cvText}
