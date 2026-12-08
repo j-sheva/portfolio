@@ -30,7 +30,9 @@
   "header": {
     "cv": "CV",
     "email": "Email me",
-    "skipLink": "Skip to content"
+    "skipLink": "Skip to content",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu"
   },
   "hero": {
     "recruiter": {
