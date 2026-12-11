@@ -60,6 +60,16 @@
   text-wrap: balance;
 }
 
+.titleBreak {
+  display: none;
+}
+
+@media (min-width: 761px) {
+  .titleBreak {
+    display: inline;
+  }
+}
+
 .text {
   margin: 0;
   max-width: 50ch;

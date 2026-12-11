@@ -57,7 +57,10 @@ export default function Hero() {
             const active = id === audience;
             const title = (
               <>
-                {c.title} <FrameHighlight>{c.highlight}</FrameHighlight>
+                {c.title}{" "}
+                {/* As in Figma: on desktop the highlighted word gets its own line when nothing follows it. */}
+                {c.after ? null : <br className={styles.titleBreak} />}
+                <FrameHighlight>{c.highlight}</FrameHighlight>
                 {c.after ? ` ${c.after}` : null}
               </>
             );
