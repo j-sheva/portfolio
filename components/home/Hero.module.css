@@ -78,6 +78,17 @@
   color: var(--muted);
 }
 
+/* Side by side with the board, keep the copy clear of the stickers that hang left of the Inspector. */
+@media (min-width: 1057px) {
+  .title {
+    max-width: calc(100% - 100px);
+  }
+
+  .text {
+    max-width: min(50ch, calc(100% - 100px));
+  }
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
