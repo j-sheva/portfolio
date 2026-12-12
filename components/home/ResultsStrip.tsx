@@ -3,21 +3,20 @@
 import Link from "next/link";
 import { getHome } from "@/lib/content";
 import { track } from "@/lib/analytics";
-import Draggable from "./Draggable";
 import styles from "./ResultsStrip.module.css";
 
-// Tilt, tape angle (relative to the note) and small top offset of each sticky, from Figma.
+// Fixed in place (not draggable). Tilt, tape angle (relative to the note) and small top offset of each sticky, from Figma.
 const ROTATION = [-2, 1.5, -1, 2];
 const TAPE = [4.6, -4.3, 5.6, 0];
 const OFFSET = [10, 0, 4, 1];
-const TAPE_TOP = [-18, -4, -16, -8];
+const TAPE_TOP = [-18, -14, -16, -8];
 
 export default function ResultsStrip() {
   const { stats, statsLabel, statsOpen } = getHome();
   return (
     <section aria-label={statsLabel} className={styles.strip}>
       {stats.map((stat, i) => (
-        <Draggable key={stat.tag} id={`s${i + 1}`} label={stat.tag} base={1} handles className={styles.stat}>
+        <div key={stat.tag} className={styles.stat}>
           <div
             className={styles.note}
             style={{ marginTop: OFFSET[i % OFFSET.length], transform: `rotate(${ROTATION[i % ROTATION.length]}deg)` }}
@@ -50,7 +49,7 @@ export default function ResultsStrip() {
               </Link>
             ) : null}
           </div>
-        </Draggable>
+        </div>
       ))}
     </section>
   );
