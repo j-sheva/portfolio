@@ -139,30 +139,35 @@
     "you": "You"
   },
   "statsLabel": "Results",
+  "statsOpen": "Open the case study:",
   "stats": [
     {
       "source": "Highwatch AI",
       "value": "87",
       "label": "screens and states across 3 product phases",
-      "tag": "sticky / scope"
+      "tag": "sticky / scope",
+      "case": "highwatch-ai"
     },
     {
       "source": "Care for Kids",
       "value": "70+ → 1",
       "label": "requests from three teams turned into one roadmap",
-      "tag": "sticky / roadmap"
+      "tag": "sticky / roadmap",
+      "case": "roadmap-to-design-system"
     },
     {
       "source": "Qualoo",
       "value": "+30%",
       "label": "contribution flow completion",
-      "tag": "sticky / completion"
+      "tag": "sticky / completion",
+      "case": "qualoo"
     },
     {
       "source": "Cobalt",
       "value": "−15%",
       "label": "drop-off after a product page redesign for a major client",
-      "tag": "sticky / drop-off"
+      "tag": "sticky / drop-off",
+      "case": ""
     }
   ],
   "work": {

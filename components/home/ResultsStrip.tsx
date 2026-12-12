@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { getHome } from "@/lib/content";
+import { track } from "@/lib/analytics";
 import Draggable from "./Draggable";
 import styles from "./ResultsStrip.module.css";
 
@@ -11,7 +13,7 @@ const OFFSET = [10, 0, 4, 1];
 const TAPE_TOP = [-18, -4, -16, -8];
 
 export default function ResultsStrip() {
-  const { stats, statsLabel } = getHome();
+  const { stats, statsLabel, statsOpen } = getHome();
   return (
     <section aria-label={statsLabel} className={styles.strip}>
       {stats.map((stat, i) => (
@@ -24,6 +26,29 @@ export default function ResultsStrip() {
             <span className={styles.source}>{stat.source}</span>
             <span className={styles.value}>{stat.value}</span>
             <span className={styles.label}>{stat.label}</span>
+            {stat.case ? (
+              <Link
+                href={`/work/${stat.case}`}
+                className={styles.open}
+                aria-label={`${statsOpen} ${stat.source}`}
+                onClick={() => track("case_open", { slug: stat.case, source: "sticky" })}
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17L17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </Link>
+            ) : null}
           </div>
         </Draggable>
       ))}
