@@ -14,11 +14,26 @@ export function generateStaticParams() {
   return CASE_ORDER.map((slug) => ({ slug }));
 }
 
+// Setting openGraph here replaces the root one, so the shared image is listed again.
+const SHARE_IMAGE = {
+  url: "/opengraph-image.png",
+  width: 1200,
+  height: 630,
+  alt: "Yuliia Shevchenko, product designer. I question the obvious. Then design what works.",
+};
+
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const data = getCase(slug);
   if (!data) return {};
-  return { title: data.seo.title, description: data.seo.description };
+  const { title, description } = data.seo;
+  // Link previews name the case, not the whole site; the image comes from app/opengraph-image.png.
+  return {
+    title,
+    description,
+    openGraph: { type: "article", url: `/work/${slug}`, siteName: "Yuliia Shevchenko", title, description, images: [SHARE_IMAGE] },
+    twitter: { card: "summary_large_image", title, description, images: [SHARE_IMAGE] },
+  };
 }
 
 async function CaseContent({ params }: { params: PageProps<"/work/[slug]">["params"] }) {

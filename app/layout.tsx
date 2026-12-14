@@ -11,8 +11,22 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono"
 const { meta } = getHome();
 
 export const metadata: Metadata = {
+  // The live address, so link previews (LinkedIn, Slack, Telegram) get absolute image URLs.
+  metadataBase: new URL("https://portfolio-yuliia.vercel.app"),
   title: meta.title,
   description: meta.description,
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Yuliia Shevchenko",
+    title: meta.title,
+    description: meta.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: meta.title,
+    description: meta.description,
+  },
 };
 
 export default function RootLayout({
