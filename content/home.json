@@ -38,7 +38,7 @@
       "title": "I question the obvious. Then design what",
       "highlight": "works.",
       "after": "",
-      "text": "Product designer with 5+ years in B2B SaaS, Web3, marketplaces and consumer apps. End to end, from research and roadmap to design systems and handoff. I also bring AI into how teams design, from building design systems with Claude and Figma MCP to generating variants for testing ideas.",
+      "text": "Product designer with 5+ years in B2B SaaS, AI products and Web3. End to end, from research and roadmap to design systems and handoff, with AI built into how I work.",
       "primary": {
         "label": "Download CV",
         "href": "cv"
@@ -488,7 +488,7 @@
   },
   "cookieBanner": {
     "title": "Cookies, briefly",
-    "text": "I use Microsoft Clarity and Google Analytics to see how people move through this site. Until you say yes, they run without cookies and keep nothing on your device.",
+    "text": "I use Microsoft Clarity and Google Analytics to see how people use this site. No cookies until you say yes.",
     "accept": "Accept",
     "reject": "Reject",
     "privacyLink": "Privacy"
